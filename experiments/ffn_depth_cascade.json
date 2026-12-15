@@ -1,0 +1,90 @@
+{
+  "prefix_bytes": 1024,
+  "scored_bytes_per_window": 128,
+  "windows": [
+    {
+      "source": "discussion",
+      "offset": 0,
+      "prefix_groups": 28,
+      "kl_nats_per_byte": {
+        "raw": 0.019744146795052316,
+        "fixed": 0.02626844066171509,
+        "pool_after": 0.014229642059146844,
+        "ridge": 0.04251395841697024,
+        "late_raw": 0.001981432654759522,
+        "late_fixed": 0.001704782636429057,
+        "late_ridge": 0.0016941257959825408
+      }
+    },
+    {
+      "source": "discussion",
+      "offset": 2048,
+      "prefix_groups": 19,
+      "kl_nats_per_byte": {
+        "raw": 0.025800186592319398,
+        "fixed": 0.020655730020625228,
+        "pool_after": 0.023279963535317878,
+        "ridge": 0.049043309034768265,
+        "late_raw": 0.0016508515845024018,
+        "late_fixed": 0.0016819543200582445,
+        "late_ridge": 0.0017101917877101092
+      }
+    },
+    {
+      "source": "english",
+      "offset": 0,
+      "prefix_groups": 46,
+      "kl_nats_per_byte": {
+        "raw": 0.4162125340531464,
+        "fixed": 0.4254500717067647,
+        "pool_after": 0.3331873306317342,
+        "ridge": 0.5997282738681955,
+        "late_raw": 0.008940426921929706,
+        "late_fixed": 0.008267537157265466,
+        "late_ridge": 0.010026925588747784
+      }
+    },
+    {
+      "source": "english",
+      "offset": 2048,
+      "prefix_groups": 37,
+      "kl_nats_per_byte": {
+        "raw": 0.12675529763446589,
+        "fixed": 0.15608733044592654,
+        "pool_after": 0.10078537345486266,
+        "ridge": 0.3366596531646036,
+        "late_raw": 0.0030209052404439416,
+        "late_fixed": 0.003626726535954723,
+        "late_ridge": 0.005115177551696342
+      }
+    },
+    {
+      "source": "python",
+      "offset": 0,
+      "prefix_groups": 79,
+      "kl_nats_per_byte": {
+        "raw": 0.3795940136174306,
+        "fixed": 0.3895331238746628,
+        "pool_after": 0.364728363863429,
+        "ridge": 0.8988219057796087,
+        "late_raw": 0.0864058315277062,
+        "late_fixed": 0.08725222996165816,
+        "late_ridge": 0.08699733840630611
+      }
+    },
+    {
+      "source": "python",
+      "offset": 2048,
+      "prefix_groups": 98,
+      "kl_nats_per_byte": {
+        "raw": 0.32621336806645956,
+        "fixed": 0.34529871519241173,
+        "pool_after": 0.2914575991565002,
+        "ridge": 0.6773910187393462,
+        "late_raw": 0.013417250999624857,
+        "late_fixed": 0.014445949084144892,
+        "late_ridge": 0.014080373374839104
+      }
+    }
+  ]
+}
