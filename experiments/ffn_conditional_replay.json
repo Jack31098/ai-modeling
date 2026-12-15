@@ -1,0 +1,73 @@
+{
+  "seed": 17,
+  "prefix_bytes": 1024,
+  "scored_bytes_per_window": 128,
+  "windows": [
+    {
+      "source": "discussion",
+      "offset": 0,
+      "prefix_groups": 28,
+      "kl_nats_per_byte": {
+        "linear": 0.03735654969880849,
+        "silu": 0.04026833027812737,
+        "late_linear": 0.0018178916012315698,
+        "late_silu": 0.001757125554540638
+      }
+    },
+    {
+      "source": "discussion",
+      "offset": 2048,
+      "prefix_groups": 19,
+      "kl_nats_per_byte": {
+        "linear": 0.05379039865532513,
+        "silu": 0.05684336842036923,
+        "late_linear": 0.0018414278625532333,
+        "late_silu": 0.0018282183143963613
+      }
+    },
+    {
+      "source": "english",
+      "offset": 0,
+      "prefix_groups": 46,
+      "kl_nats_per_byte": {
+        "linear": 0.6642121638751282,
+        "silu": 0.6617082256532671,
+        "late_linear": 0.009778798361318947,
+        "late_silu": 0.009312572115960809
+      }
+    },
+    {
+      "source": "english",
+      "offset": 2048,
+      "prefix_groups": 37,
+      "kl_nats_per_byte": {
+        "linear": 0.2823708381535892,
+        "silu": 0.36003263873858743,
+        "late_linear": 0.00534239772439439,
+        "late_silu": 0.005525321327761889
+      }
+    },
+    {
+      "source": "python",
+      "offset": 0,
+      "prefix_groups": 79,
+      "kl_nats_per_byte": {
+        "linear": 0.9954252893848439,
+        "silu": 0.5004624387219403,
+        "late_linear": 0.08722591213639985,
+        "late_silu": 0.08775350904868594
+      }
+    },
+    {
+      "source": "python",
+      "offset": 2048,
+      "prefix_groups": 98,
+      "kl_nats_per_byte": {
+        "linear": 0.8799225472789224,
+        "silu": 0.5661225318068408,
+        "late_linear": 0.015284121159001959,
+        "late_silu": 0.015791445301134664
+      }
+    }
+  ]
+}
