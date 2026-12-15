@@ -1,0 +1,75 @@
+{
+ "report_sha": "741f3c290beadc3fda606113170d3b4a90701c6f7c4952cb8f1900c20a86550e",
+ "arms": [
+  "dense",
+  "hold",
+  "late_read",
+  "late_kv",
+  "early"
+ ],
+ "checks": [
+  {
+   "source": "W",
+   "index": 0,
+   "sha": "863c68fee208d261f3c46ebfdb8e3770c838f9285e4151aed6fa67fb98e07f38",
+   "original": [
+    51,
+    15
+   ],
+   "flipped": [
+    89,
+    23
+   ],
+   "matched": [
+    91,
+    23
+   ],
+   "edits_width_xor": [
+    [
+     64,
+     2
+    ],
+    [
+     64,
+     6
+    ]
+   ],
+   "cut": 63,
+   "early_route_equal": true,
+   "max_earlier": 0.0,
+   "min_later": 7.3548479080200195
+  },
+  {
+   "source": "W",
+   "index": 1,
+   "sha": "38d8f8a11410813f09f7e6ae94d2ad7a3a6e76c5d0f704d01b5dc69917a3103d",
+   "original": [
+    44,
+    13
+   ],
+   "flipped": [
+    82,
+    20
+   ],
+   "matched": [
+    48,
+    16
+   ],
+   "edits_width_xor": [
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "cut": 63,
+   "early_route_equal": true,
+   "max_earlier": 0.0,
+   "min_later": 9.401468276977539
+  }
+ ],
+ "elapsed_sec": 17.625
+}

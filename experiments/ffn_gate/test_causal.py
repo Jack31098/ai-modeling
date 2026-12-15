@@ -2,9 +2,29 @@
 import unittest
 from .causal import torch, pool, expand, Route, attn
 from .smoke4 import boundaries
+from .attribution import hold, aggregate
 
 
 class CausalTests(unittest.TestCase):
+    def test_delayed_release_and_late_cache(self):
+        boundaries=torch.tensor([3,7,8])
+        signal=torch.arange(1.,10.).view(1,9,1)
+        result=hold(signal,boundaries)
+        self.assertEqual(result.flatten().tolist(),[0,0,0,4,4,4,4,8,9])
+        signal[:,7]+=9
+        self.assertTrue(torch.equal(hold(signal,boundaries)[:,:7],result[:,:7]))
+        # A constant pre-rotation key should survive aggregation at the close.
+        key=torch.zeros(1,1,9,96)
+        pos=torch.arange(9).float()[:,None]
+        angle=pos*10000.**(-torch.arange(0,48,2).float()/48)
+        key[0,0,:,:24],key[0,0,:,24:48]=angle.cos(),angle.sin()
+        key[0,0,:,48:]=pos
+        closed=aggregate(key,True)
+        torch.testing.assert_close(closed[...,:48],key[:,:,boundaries,:48])
+        self.assertEqual(closed[0,0,:,48].tolist(),[1.5,5.5,8.])
+        self.assertEqual(aggregate(key,False)[0,0,:,48].tolist(),[1.5,5.5,8.])
+        self.assertTrue(torch.equal(closed[:,:,2],key[:,:,8]))
+
     def test_tail_and_close(self):
         boundaries("cpu")
         # Events 0..3 close at step 7 and 4..7 at step 15.

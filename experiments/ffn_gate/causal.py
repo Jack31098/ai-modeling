@@ -123,6 +123,11 @@ def expand(h,r,key,past,save):
 
 def decoder_input(w,h,a,b,past,save):
     x=expand(h,b,"mid.ema",past,save)
+    return from_middle(w,x,a,past,save)
+
+
+def from_middle(w,x,a,past,save):
+    """Continue from the middle decoder input, including the original skip."""
     x=outer(w,x,MID+".decoder","mmmmT",past,save)
     return expand(x,a,"root.ema",past,save)
 

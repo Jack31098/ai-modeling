@@ -1,0 +1,999 @@
+{
+ "run": "causal4-attribution-20261215",
+ "prior_sha": "c71c1e0213042065a468b3e8059fb43139307b4a62d3c8343237c364cb620b91",
+ "model_sha": "5711de80965d7ec8430a2db05a4859bc0700576e3e7841658fe1640d0c0e011c",
+ "torch": "2.9.1+rocm7.2.1",
+ "device": "AMD Radeon(TM) 8060S Graphics",
+ "trace_fields": [
+  "projection_rows",
+  "Q",
+  "new_K",
+  "new_V",
+  "previous_KV",
+  "attention_queries",
+  "attention_keys",
+  "K",
+  "V"
+ ],
+ "setup_sec": 4.75,
+ "rows": [
+  {
+   "dense_trace": [
+    177,
+    177,
+    177,
+    177,
+    0,
+    177,
+    177,
+    177,
+    177
+   ],
+   "early_trace": [
+    45,
+    45,
+    45,
+    45,
+    0,
+    45,
+    45,
+    45,
+    45
+   ],
+   "n": 177,
+   "groups": 44,
+   "tail": 1,
+   "closed_rows": 45,
+   "close_error": 0.0,
+   "held_steps": 283,
+   "source": "G",
+   "index": 0,
+   "doc": 55,
+   "sha": "d09f330864dc295316912d577fc427829ac6ffd26f83ad1d13e3292184668478",
+   "prefix_seconds": 5.078000000001339,
+   "arms": {
+    "dense": {
+     "kl": 0.0,
+     "nll": 0.49646469991874864,
+     "top1": 1.0,
+     "kv_rows": 177,
+     "state": {
+      "innerK": 28274688,
+      "innerV": 28274688,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3129344,
+      "ema": 8192,
+      "decoder_KV": 3129344,
+      "anchor": 4096,
+      "total_tensor_bytes": 80048128
+     },
+     "suffix_trace": [
+      23,
+      23,
+      23,
+      23,
+      177,
+      23,
+      200,
+      200,
+      200
+     ],
+     "future_max_abs": 0.0,
+     "later_max_abs": 19.66779327392578
+    },
+    "hold": {
+     "kl": 0.009474875044685872,
+     "nll": 0.492819611964095,
+     "top1": 0.984375,
+     "kv_rows": 177,
+     "state": {
+      "innerK": 28274688,
+      "innerV": 28274688,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3129344,
+      "ema": 8192,
+      "decoder_KV": 3129344,
+      "anchor": 4096,
+      "total_tensor_bytes": 80048128
+     },
+     "suffix_trace": [
+      23,
+      23,
+      23,
+      23,
+      177,
+      23,
+      200,
+      200,
+      200
+     ],
+     "future_max_abs": 0.0,
+     "later_max_abs": 18.897361755371094
+    },
+    "late_read": {
+     "kl": 0.01684969752119594,
+     "nll": 0.4980637060793985,
+     "top1": 0.9765625,
+     "kv_rows": 177,
+     "state": {
+      "innerK": 28274688,
+      "innerV": 28274688,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3129344,
+      "ema": 8192,
+      "decoder_KV": 3129344,
+      "anchor": 4096,
+      "total_tensor_bytes": 80048128
+     },
+     "suffix_trace": [
+      23,
+      23,
+      23,
+      23,
+      177,
+      23,
+      200,
+      200,
+      200
+     ],
+     "future_max_abs": 0.0,
+     "later_max_abs": 18.662031173706055
+    },
+    "late_kv": {
+     "kl": 0.4985160185501585,
+     "nll": 1.036742645120726,
+     "top1": 0.7421875,
+     "kv_rows": 45,
+     "state": {
+      "innerK": 7188480,
+      "innerV": 7188480,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3129344,
+      "ema": 8192,
+      "decoder_KV": 3129344,
+      "anchor": 4096,
+      "total_tensor_bytes": 37875712
+     },
+     "suffix_trace": [
+      23,
+      23,
+      23,
+      23,
+      45,
+      23,
+      68,
+      68,
+      68
+     ],
+     "future_max_abs": 0.0,
+     "later_max_abs": 15.793048858642578
+    },
+    "early": {
+     "kl": 0.3708855644445397,
+     "nll": 0.8889526722464955,
+     "top1": 0.765625,
+     "kv_rows": 45,
+     "state": {
+      "innerK": 7188480,
+      "innerV": 7188480,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3129344,
+      "ema": 8192,
+      "decoder_KV": 3129344,
+      "anchor": 4096,
+      "total_tensor_bytes": 37875712
+     },
+     "suffix_trace": [
+      23,
+      23,
+      23,
+      23,
+      45,
+      23,
+      68,
+      68,
+      68
+     ],
+     "future_max_abs": 0.0,
+     "later_max_abs": 16.64908218383789
+    }
+   },
+   "paired": {
+    "hold-dense": {
+     "delta_teacher_kl": 0.009474875044685872,
+     "delta_nll": -0.0036450879546536252,
+     "kl_left_to_right": 0.009474875044685872
+    },
+    "late_read-hold": {
+     "delta_teacher_kl": 0.007374822476510069,
+     "delta_nll": 0.005244094115303466,
+     "kl_left_to_right": 0.004251194110360887
+    },
+    "late_kv-late_read": {
+     "delta_teacher_kl": 0.48166632102896256,
+     "delta_nll": 0.5386789390413276,
+     "kl_left_to_right": 0.44344072317303507
+    },
+    "early-late_kv": {
+     "delta_teacher_kl": -0.1276304541056188,
+     "delta_nll": -0.14778997287423046,
+     "kl_left_to_right": 0.19259208667997246
+    },
+    "early-hold": {
+     "delta_teacher_kl": 0.3614106893998538,
+     "delta_nll": 0.39613306028240053,
+     "kl_left_to_right": 0.3413060112448749
+    },
+    "early-dense": {
+     "delta_teacher_kl": 0.3708855644445397,
+     "delta_nll": 0.3924879723277469,
+     "kl_left_to_right": 0.3708855644445397
+    }
+   },
+   "seconds": 7.6560000000026776
+  },
+  {
+   "dense_trace": [
+    189,
+    189,
+    189,
+    189,
+    0,
+    189,
+    189,
+    189,
+    189
+   ],
+   "early_trace": [
+    48,
+    48,
+    48,
+    48,
+    0,
+    48,
+    48,
+    48,
+    48
+   ],
+   "n": 189,
+   "groups": 47,
+   "tail": 1,
+   "closed_rows": 48,
+   "close_error": 0.0,
+   "held_steps": 329,
+   "source": "G",
+   "index": 8,
+   "doc": 345,
+   "sha": "17b2a0c540135c3d981e6e24cbfef060bd2e1bc91abd22065138621b5480796d",
+   "prefix_seconds": 1.8590000000040163,
+   "arms": {
+    "dense": {
+     "kl": 0.0,
+     "nll": 0.9579919734842189,
+     "top1": 1.0,
+     "kv_rows": 189,
+     "state": {
+      "innerK": 30191616,
+      "innerV": 30191616,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3538944,
+      "ema": 8192,
+      "decoder_KV": 3538944,
+      "anchor": 4096,
+      "total_tensor_bytes": 84701184
+     },
+     "suffix_trace": [
+      23,
+      23,
+      23,
+      23,
+      189,
+      23,
+      212,
+      212,
+      212
+     ],
+     "future_max_abs": 0.0,
+     "later_max_abs": 17.446510314941406
+    },
+    "hold": {
+     "kl": 0.004528495662501154,
+     "nll": 0.9459335227486112,
+     "top1": 0.9921875,
+     "kv_rows": 189,
+     "state": {
+      "innerK": 30191616,
+      "innerV": 30191616,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3538944,
+      "ema": 8192,
+      "decoder_KV": 3538944,
+      "anchor": 4096,
+      "total_tensor_bytes": 84701184
+     },
+     "suffix_trace": [
+      23,
+      23,
+      23,
+      23,
+      189,
+      23,
+      212,
+      212,
+      212
+     ],
+     "future_max_abs": 0.0,
+     "later_max_abs": 16.814868927001953
+    },
+    "late_read": {
+     "kl": 0.005410461153542604,
+     "nll": 0.9485828178153441,
+     "top1": 0.9765625,
+     "kv_rows": 189,
+     "state": {
+      "innerK": 30191616,
+      "innerV": 30191616,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3538944,
+      "ema": 8192,
+      "decoder_KV": 3538944,
+      "anchor": 4096,
+      "total_tensor_bytes": 84701184
+     },
+     "suffix_trace": [
+      23,
+      23,
+      23,
+      23,
+      189,
+      23,
+      212,
+      212,
+      212
+     ],
+     "future_max_abs": 0.0,
+     "later_max_abs": 16.813453674316406
+    },
+    "late_kv": {
+     "kl": 0.4347541490392557,
+     "nll": 1.4044582730753699,
+     "top1": 0.7109375,
+     "kv_rows": 48,
+     "state": {
+      "innerK": 7667712,
+      "innerV": 7667712,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3538944,
+      "ema": 8192,
+      "decoder_KV": 3538944,
+      "anchor": 4096,
+      "total_tensor_bytes": 39653376
+     },
+     "suffix_trace": [
+      23,
+      23,
+      23,
+      23,
+      48,
+      23,
+      71,
+      71,
+      71
+     ],
+     "future_max_abs": 0.0,
+     "later_max_abs": 16.12112045288086
+    },
+    "early": {
+     "kl": 0.4547792376695891,
+     "nll": 1.3729004756689989,
+     "top1": 0.6328125,
+     "kv_rows": 48,
+     "state": {
+      "innerK": 7667712,
+      "innerV": 7667712,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3538944,
+      "ema": 8192,
+      "decoder_KV": 3538944,
+      "anchor": 4096,
+      "total_tensor_bytes": 39653376
+     },
+     "suffix_trace": [
+      23,
+      23,
+      23,
+      23,
+      48,
+      23,
+      71,
+      71,
+      71
+     ],
+     "future_max_abs": 0.0,
+     "later_max_abs": 15.8012113571167
+    }
+   },
+   "paired": {
+    "hold-dense": {
+     "delta_teacher_kl": 0.004528495662501154,
+     "delta_nll": -0.01205845073560774,
+     "kl_left_to_right": 0.004528495662501154
+    },
+    "late_read-hold": {
+     "delta_teacher_kl": 0.0008819654910414499,
+     "delta_nll": 0.0026492950667329485,
+     "kl_left_to_right": 0.002071600551056513
+    },
+    "late_kv-late_read": {
+     "delta_teacher_kl": 0.4293436878857131,
+     "delta_nll": 0.4558754552600257,
+     "kl_left_to_right": 0.3957518121428531
+    },
+    "early-late_kv": {
+     "delta_teacher_kl": 0.02002508863033342,
+     "delta_nll": -0.03155779740637099,
+     "kl_left_to_right": 0.25791349239207173
+    },
+    "early-hold": {
+     "delta_teacher_kl": 0.450250742007088,
+     "delta_nll": 0.42696695292038767,
+     "kl_left_to_right": 0.41757964899823186
+    },
+    "early-dense": {
+     "delta_teacher_kl": 0.4547792376695891,
+     "delta_nll": 0.4149085021847799,
+     "kl_left_to_right": 0.4547792376695891
+    }
+   },
+   "seconds": 3.9690000000045984
+  },
+  {
+   "dense_trace": [
+    148,
+    148,
+    148,
+    148,
+    0,
+    148,
+    148,
+    148,
+    148
+   ],
+   "early_trace": [
+    37,
+    37,
+    37,
+    37,
+    0,
+    37,
+    37,
+    37,
+    37
+   ],
+   "n": 148,
+   "groups": 37,
+   "tail": 0,
+   "closed_rows": 37,
+   "close_error": 0.0,
+   "held_steps": 298,
+   "source": "W",
+   "index": 0,
+   "doc": 20464688,
+   "sha": "863c68fee208d261f3c46ebfdb8e3770c838f9285e4151aed6fa67fb98e07f38",
+   "prefix_seconds": 1.7659999999959837,
+   "arms": {
+    "dense": {
+     "kl": 0.0,
+     "nll": 0.3145733517886653,
+     "top1": 1.0,
+     "kv_rows": 148,
+     "state": {
+      "innerK": 23642112,
+      "innerV": 23642112,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3309568,
+      "ema": 8192,
+      "decoder_KV": 3309568,
+      "anchor": 4096,
+      "total_tensor_bytes": 71143424
+     },
+     "suffix_trace": [
+      15,
+      15,
+      15,
+      15,
+      148,
+      15,
+      163,
+      163,
+      163
+     ],
+     "future_max_abs": 6.29425048828125e-05,
+     "later_max_abs": 22.692955017089844
+    },
+    "hold": {
+     "kl": 0.006015796339024183,
+     "nll": 0.33549628251718305,
+     "top1": 0.9921875,
+     "kv_rows": 148,
+     "state": {
+      "innerK": 23642112,
+      "innerV": 23642112,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3309568,
+      "ema": 8192,
+      "decoder_KV": 3309568,
+      "anchor": 4096,
+      "total_tensor_bytes": 71143424
+     },
+     "suffix_trace": [
+      15,
+      15,
+      15,
+      15,
+      148,
+      15,
+      163,
+      163,
+      163
+     ],
+     "future_max_abs": 8.7738037109375e-05,
+     "later_max_abs": 21.463775634765625
+    },
+    "late_read": {
+     "kl": 0.006722232943359541,
+     "nll": 0.3377665434054055,
+     "top1": 0.9921875,
+     "kv_rows": 148,
+     "state": {
+      "innerK": 23642112,
+      "innerV": 23642112,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3309568,
+      "ema": 8192,
+      "decoder_KV": 3309568,
+      "anchor": 4096,
+      "total_tensor_bytes": 71143424
+     },
+     "suffix_trace": [
+      15,
+      15,
+      15,
+      15,
+      148,
+      15,
+      163,
+      163,
+      163
+     ],
+     "future_max_abs": 5.5789947509765625e-05,
+     "later_max_abs": 21.47479248046875
+    },
+    "late_kv": {
+     "kl": 0.45993765862815944,
+     "nll": 0.8752146271359216,
+     "top1": 0.7734375,
+     "kv_rows": 37,
+     "state": {
+      "innerK": 5910528,
+      "innerV": 5910528,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3309568,
+      "ema": 8192,
+      "decoder_KV": 3309568,
+      "anchor": 4096,
+      "total_tensor_bytes": 35680256
+     },
+     "suffix_trace": [
+      15,
+      15,
+      15,
+      15,
+      37,
+      15,
+      52,
+      52,
+      52
+     ],
+     "future_max_abs": 4.57763671875e-05,
+     "later_max_abs": 16.604217529296875
+    },
+    "early": {
+     "kl": 0.3383087016976948,
+     "nll": 0.6917969556056394,
+     "top1": 0.84375,
+     "kv_rows": 37,
+     "state": {
+      "innerK": 5910528,
+      "innerV": 5910528,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 3309568,
+      "ema": 8192,
+      "decoder_KV": 3309568,
+      "anchor": 4096,
+      "total_tensor_bytes": 35680256
+     },
+     "suffix_trace": [
+      15,
+      15,
+      15,
+      15,
+      37,
+      15,
+      52,
+      52,
+      52
+     ],
+     "future_max_abs": 2.09808349609375e-05,
+     "later_max_abs": 16.045860290527344
+    }
+   },
+   "paired": {
+    "hold-dense": {
+     "delta_teacher_kl": 0.006015796339024183,
+     "delta_nll": 0.020922930728517752,
+     "kl_left_to_right": 0.006015796339024183
+    },
+    "late_read-hold": {
+     "delta_teacher_kl": 0.0007064366043353582,
+     "delta_nll": 0.002270260888222464,
+     "kl_left_to_right": 0.0017475934696824743
+    },
+    "late_kv-late_read": {
+     "delta_teacher_kl": 0.4532154256847999,
+     "delta_nll": 0.537448083730516,
+     "kl_left_to_right": 0.4169573384931207
+    },
+    "early-late_kv": {
+     "delta_teacher_kl": -0.12162895693046466,
+     "delta_nll": -0.1834176715302822,
+     "kl_left_to_right": 0.3223856853494956
+    },
+    "early-hold": {
+     "delta_teacher_kl": 0.3322929053586706,
+     "delta_nll": 0.3563006730884563,
+     "kl_left_to_right": 0.3106948147487188
+    },
+    "early-dense": {
+     "delta_teacher_kl": 0.3383087016976948,
+     "delta_nll": 0.37722360381697406,
+     "kl_left_to_right": 0.3383087016976948
+    }
+   },
+   "seconds": 3.75
+  },
+  {
+   "dense_trace": [
+    135,
+    135,
+    135,
+    135,
+    0,
+    135,
+    135,
+    135,
+    135
+   ],
+   "early_trace": [
+    36,
+    36,
+    36,
+    36,
+    0,
+    36,
+    36,
+    36,
+    36
+   ],
+   "n": 135,
+   "groups": 33,
+   "tail": 3,
+   "closed_rows": 36,
+   "close_error": 0.0,
+   "held_steps": 251,
+   "source": "W",
+   "index": 1,
+   "doc": 20562639,
+   "sha": "38d8f8a11410813f09f7e6ae94d2ad7a3a6e76c5d0f704d01b5dc69917a3103d",
+   "prefix_seconds": 1.687999999994645,
+   "arms": {
+    "dense": {
+     "kl": 0.0,
+     "nll": 0.5597673583759033,
+     "top1": 1.0,
+     "kv_rows": 135,
+     "state": {
+      "innerK": 21565440,
+      "innerV": 21565440,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 2834432,
+      "ema": 8192,
+      "decoder_KV": 2834432,
+      "anchor": 4096,
+      "total_tensor_bytes": 66039808
+     },
+     "suffix_trace": [
+      13,
+      13,
+      13,
+      13,
+      135,
+      13,
+      148,
+      148,
+      148
+     ],
+     "future_max_abs": 2.47955322265625e-05,
+     "later_max_abs": 20.367584228515625
+    },
+    "hold": {
+     "kl": 0.0041716329087780266,
+     "nll": 0.5448306181929262,
+     "top1": 0.9921875,
+     "kv_rows": 135,
+     "state": {
+      "innerK": 21565440,
+      "innerV": 21565440,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 2834432,
+      "ema": 8192,
+      "decoder_KV": 2834432,
+      "anchor": 4096,
+      "total_tensor_bytes": 66039808
+     },
+     "suffix_trace": [
+      13,
+      13,
+      13,
+      13,
+      135,
+      13,
+      148,
+      148,
+      148
+     ],
+     "future_max_abs": 3.0517578125e-05,
+     "later_max_abs": 19.096195220947266
+    },
+    "late_read": {
+     "kl": 0.005970523159812608,
+     "nll": 0.5407713570308224,
+     "top1": 0.984375,
+     "kv_rows": 135,
+     "state": {
+      "innerK": 21565440,
+      "innerV": 21565440,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 2834432,
+      "ema": 8192,
+      "decoder_KV": 2834432,
+      "anchor": 4096,
+      "total_tensor_bytes": 66039808
+     },
+     "suffix_trace": [
+      13,
+      13,
+      13,
+      13,
+      135,
+      13,
+      148,
+      148,
+      148
+     ],
+     "future_max_abs": 2.86102294921875e-05,
+     "later_max_abs": 19.147212982177734
+    },
+    "late_kv": {
+     "kl": 0.3578390484148718,
+     "nll": 0.8586306826900398,
+     "top1": 0.7578125,
+     "kv_rows": 36,
+     "state": {
+      "innerK": 5750784,
+      "innerV": 5750784,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 2834432,
+      "ema": 8192,
+      "decoder_KV": 2834432,
+      "anchor": 4096,
+      "total_tensor_bytes": 34410496
+     },
+     "suffix_trace": [
+      13,
+      13,
+      13,
+      13,
+      36,
+      13,
+      49,
+      49,
+      49
+     ],
+     "future_max_abs": 2.288818359375e-05,
+     "later_max_abs": 15.01611042022705
+    },
+    "early": {
+     "kl": 0.4466224010817347,
+     "nll": 0.9800875898208372,
+     "top1": 0.7265625,
+     "kv_rows": 36,
+     "state": {
+      "innerK": 5750784,
+      "innerV": 5750784,
+      "conv": 442368,
+      "ssm": 16777216,
+      "q": 8192,
+      "encoder_KV": 2834432,
+      "ema": 8192,
+      "decoder_KV": 2834432,
+      "anchor": 4096,
+      "total_tensor_bytes": 34410496
+     },
+     "suffix_trace": [
+      13,
+      13,
+      13,
+      13,
+      36,
+      13,
+      49,
+      49,
+      49
+     ],
+     "future_max_abs": 2.86102294921875e-05,
+     "later_max_abs": 14.474685668945312
+    }
+   },
+   "paired": {
+    "hold-dense": {
+     "delta_teacher_kl": 0.0041716329087780266,
+     "delta_nll": -0.014936740182977082,
+     "kl_left_to_right": 0.0041716329087780266
+    },
+    "late_read-hold": {
+     "delta_teacher_kl": 0.0017988902510345812,
+     "delta_nll": -0.0040592611621038666,
+     "kl_left_to_right": 0.001489498848436915
+    },
+    "late_kv-late_read": {
+     "delta_teacher_kl": 0.3518685252550592,
+     "delta_nll": 0.3178593256592175,
+     "kl_left_to_right": 0.32468318786284417
+    },
+    "early-late_kv": {
+     "delta_teacher_kl": 0.08878335266686288,
+     "delta_nll": 0.12145690713079738,
+     "kl_left_to_right": 0.18008186618218378
+    },
+    "early-hold": {
+     "delta_teacher_kl": 0.44245076817295664,
+     "delta_nll": 0.435256971627911,
+     "kl_left_to_right": 0.4113557028640418
+    },
+    "early-dense": {
+     "delta_teacher_kl": 0.4466224010817347,
+     "delta_nll": 0.4203202314449339,
+     "kl_left_to_right": 0.4466224010817347
+    }
+   },
+   "seconds": 3.6719999999986612
+  }
+ ],
+ "summary": {
+  "scores": {
+   "dense": {
+    "kl": 0.0,
+    "nll": 0.582199345891884,
+    "prefill_rows": 649,
+    "kv_rows": 649,
+    "state_bytes": 301932544,
+    "max_future_change": 6.29425048828125e-05
+   },
+   "hold": {
+    "kl": 0.006047699988747309,
+    "nll": 0.5797700088557038,
+    "prefill_rows": 649,
+    "kv_rows": 649,
+    "state_bytes": 301932544,
+    "max_future_change": 8.7738037109375e-05
+   },
+   "late_read": {
+    "kl": 0.008738228694477674,
+    "nll": 0.5812961060827426,
+    "prefill_rows": 649,
+    "kv_rows": 649,
+    "state_bytes": 301932544,
+    "max_future_change": 5.5789947509765625e-05
+   },
+   "late_kv": {
+    "kl": 0.43776171865811137,
+    "nll": 1.0437615570055143,
+    "prefill_rows": 649,
+    "kv_rows": 166,
+    "state_bytes": 147619840,
+    "max_future_change": 4.57763671875e-05
+   },
+   "early": {
+    "kl": 0.4026489762233896,
+    "nll": 0.9834344233354928,
+    "prefill_rows": 166,
+    "kv_rows": 166,
+    "state_bytes": 147619840,
+    "max_future_change": 2.86102294921875e-05
+   }
+  },
+  "paired": {
+   "hold-dense": {
+    "delta_teacher_kl": 0.006047699988747309,
+    "delta_nll": -0.0024293370361801736,
+    "kl_left_to_right": 0.006047699988747309
+   },
+   "late_read-hold": {
+    "delta_teacher_kl": 0.0026905287057303645,
+    "delta_nll": 0.001526097227038753,
+    "kl_left_to_right": 0.002389971744884197
+   },
+   "late_kv-late_read": {
+    "delta_teacher_kl": 0.4290234899636337,
+    "delta_nll": 0.4624654509227717,
+    "kl_left_to_right": 0.3952082654179633
+   },
+   "early-late_kv": {
+    "delta_teacher_kl": -0.03511274243472179,
+    "delta_nll": -0.06032713367002157,
+    "kl_left_to_right": 0.2382432826509309
+   },
+   "early-hold": {
+    "delta_teacher_kl": 0.39660127623464225,
+    "delta_nll": 0.40366441447978885,
+    "kl_left_to_right": 0.37023404446396685
+   },
+   "early-dense": {
+    "delta_teacher_kl": 0.4026489762233896,
+    "delta_nll": 0.4012350774436087,
+    "kl_left_to_right": 0.4026489762233896
+   }
+  }
+ },
+ "elapsed_sec": 23.82800000000134,
+ "peak_allocated": 4044695552
+}

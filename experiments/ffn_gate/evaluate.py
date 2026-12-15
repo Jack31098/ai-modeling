@@ -90,10 +90,15 @@ def run():
 if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser()
-    parser.add_argument("--causal-smoke",action="store_true")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--causal-smoke",action="store_true")
+    mode.add_argument("--causal-attribution",action="store_true")
     args=parser.parse_args()
     with lock():
-        if args.causal_smoke:
+        if args.causal_attribution:
+            from .attribution import run_attribution
+            run_attribution()
+        elif args.causal_smoke:
             from .smoke4 import run_smoke
             run_smoke()
         else:

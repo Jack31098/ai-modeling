@@ -1,5 +1,16 @@
 # Independent compensation gate on the H-Net shared FFN path
 
+## Inference-only closure diagnostic
+
+Run `causal4-attribution-20261215` uses the four frozen windows from the physical compaction smoke. [Paired results](results/causal4-attribution-20261215.json), [matched-length checks](results/causal4-attribution-20261215-routes.json) and [interpretation](../../discussions/2026-12-15-四合一解码时序与缓存归因.md).
+
+```powershell
+& .\.venv-hnet\Scripts\python.exe -B -m unittest experiments.ffn_gate.test_causal
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.ffn_gate.evaluate --causal-attribution
+```
+
+The entry point validates saved results if present. For a fresh reproduction use an isolated checkout without the two attribution JSON outputs, a fresh cache with the same english.bin and wiki.bin as below, the article manifest, the original causal4-m1 result and the locked H-Net. Interrupted windows resume under the existing GPU lock. No compensation weights are applied. The dense original, delayed EMA release, late readout pooling and late KV oracle share one dense inner prefill. Only the early fold projects fewer prefix rows. The late oracle averages values and averages keys after moving their rotary phases to closure. It retains the same cache size as early folding. Paired deltas are right minus left relative to the same dense teacher. The separate kl_left_to_right field directly compares the two predictions.
+
 ## Follow-up with physical inner compaction
 
 Run `causal4-m1-20261215` uses the same evaluation entry point with an explicit flag. [Report](../../discussions/2026-12-15-内层四合一因果冒烟.md) and [recorded traces](results/causal4-m1-20261215.json). The previous gate study below still describes the dense-position FFN proxy.
