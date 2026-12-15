@@ -1,5 +1,22 @@
 # Independent compensation gate on the H-Net shared FFN path
 
+## Follow-up with physical inner compaction
+
+Run `causal4-m1-20261215` uses the same evaluation entry point with an explicit flag. [Report](../../discussions/2026-12-15-内层四合一因果冒烟.md) and [recorded traces](results/causal4-m1-20261215.json). The previous gate study below still describes the dense-position FFN proxy.
+
+From the checkout on Windows, run the following commands.
+
+```powershell
+& .\.venv-hnet\Scripts\python.exe -B -m unittest experiments.ffn_gate.test_causal
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.ffn_gate.evaluate --causal-smoke
+```
+
+The flag uses the existing GPU lock. If the report exists it checks the saved run, including the original dense scores and the actual projected and cached sizes, then exits without launching GPU scoring. For a fresh reproduction use a separate copy of the checkout without this one generated JSON and a fresh cache directory. The g35-s32-20261215 local bundle supplies B.pt, stats.pt and english.bin in FFN_ENGLISH_CACHE, wiki.bin in its sibling g35-s32-20261215, and articles.jsonl, M1.pt and evaluation.json in models/g35-s32-20261215. The original locked H-Net weights are also required. No network or training step is part of this smoke.
+
+This is a batch-one prefill plus teacher-forced continuation. Physical attention rows are compacted before the first projection and retain the closing event's original rotary coordinate. Pre-closure decoder steps hold the previous output. The outer-preserving reader saves recurrent histories, convolution tails, routing queries, EMA carries, outer attention caches and the last root decoder input. The strict reader starts from the terminal inner readout, compact inner KV and next position only. First-byte pair predictions use the terminal readout. Later suffix positions issue fresh queries against the saved cache. The strict reset also changes routing and decoder initial conditions. This code does not implement repeated online tail closure or measure generation acceleration.
+
+## Earlier FFN-sharing experiment
+
 Run `g35-s32-20261215` reuses the [English B checkpoint](../ffn_english/README.md) and the frozen H-Net 2-stage L network. Everything scored here is a **teacher-forced FFN-sharing proxy**. The fine residuals, fine attention keys and values, outer encoder skips and dechunking remain in the network. Earlier members of a completed group may receive information from later members. Only predictions after the prefix has closed are evaluated.
 
 ## Model

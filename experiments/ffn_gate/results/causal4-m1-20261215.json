@@ -1,0 +1,6958 @@
+{
+ "run": "causal4-m1-20261215",
+ "prior": "g35-s32-20261215",
+ "gate": "M1",
+ "gate_sha": "1632b2ae67e166a3b0398b4ff2218c8a80ab545bc2a4cd10fb416e590cff92cc",
+ "B_sha": "68596aed758d52693bb34b4e1551ed0e0b819fbce709b7093ba4fd64a8654459",
+ "model_sha": "5711de80965d7ec8430a2db05a4859bc0700576e3e7841658fe1640d0c0e011c",
+ "gpu": "AMD Radeon(TM) 8060S Graphics",
+ "torch": "2.9.1+rocm7.2.1",
+ "dtype": "FP32",
+ "trace_fields": [
+  "projection_rows",
+  "Q",
+  "new_K",
+  "new_V",
+  "previous_KV",
+  "attention_queries",
+  "attention_keys",
+  "K",
+  "V"
+ ],
+ "layers": 26,
+ "kv_bytes_per_position": 319488,
+ "summary": {
+  "counts": {
+   "n": 649,
+   "groups": 161,
+   "tail": 5,
+   "suffix_bytes": 512,
+   "compact": 166,
+   "old_teacher_qualified": 12,
+   "confirmed": 12,
+   "pair_pool": 32
+  },
+  "metrics": {
+   "outer_dense": {
+    "kl": 0.0,
+    "nll": 0.5821993430176835,
+    "top1": 1.0,
+    "per_source": {
+     "G": {
+      "kl": 0.0,
+      "nll": 0.7272283203530346
+     },
+     "W": {
+      "kl": 0.0,
+      "nll": 0.43717036568233225
+     }
+    },
+    "state_bytes_sum": {
+     "innerK": 103673856,
+     "innerV": 103673856,
+     "conv": 1769472,
+     "ssm": 67108864,
+     "q": 32768,
+     "encoder_KV": 12812288,
+     "ema": 32768,
+     "decoder_KV": 12812288,
+     "anchor": 16384,
+     "total_tensor_bytes": 301932544
+    },
+    "both": 12,
+    "correct": 24
+   },
+   "outer_raw": {
+    "kl": 0.40264890381813023,
+    "nll": 0.9834343120367353,
+    "top1": 0.7421875,
+    "per_source": {
+     "G": {
+      "kl": 0.41283227810644074,
+      "nll": 1.1309264183268548
+     },
+     "W": {
+      "kl": 0.3924655295298197,
+      "nll": 0.8359422057466156
+     }
+    },
+    "state_bytes_sum": {
+     "innerK": 26517504,
+     "innerV": 26517504,
+     "conv": 1769472,
+     "ssm": 67108864,
+     "q": 32768,
+     "encoder_KV": 12812288,
+     "ema": 32768,
+     "decoder_KV": 12812288,
+     "anchor": 16384,
+     "total_tensor_bytes": 147619840
+    },
+    "both": 3,
+    "correct": 10
+   },
+   "outer_B": {
+    "kl": 0.319550292904306,
+    "nll": 0.8791547888258722,
+    "top1": 0.80078125,
+    "per_source": {
+     "G": {
+      "kl": 0.3851077197071409,
+      "nll": 1.0709567503449136
+     },
+     "W": {
+      "kl": 0.253992866101471,
+      "nll": 0.6873528273068308
+     }
+    },
+    "state_bytes_sum": {
+     "innerK": 26517504,
+     "innerV": 26517504,
+     "conv": 1769472,
+     "ssm": 67108864,
+     "q": 32768,
+     "encoder_KV": 12812288,
+     "ema": 32768,
+     "decoder_KV": 12812288,
+     "anchor": 16384,
+     "total_tensor_bytes": 147619840
+    },
+    "both": 5,
+    "correct": 13
+   },
+   "outer_mean": {
+    "kl": 0.3733939150281943,
+    "nll": 0.9198074683650557,
+    "top1": 0.75,
+    "per_source": {
+     "G": {
+      "kl": 0.42622445012792287,
+      "nll": 1.0943135627164828
+     },
+     "W": {
+      "kl": 0.32056337992846573,
+      "nll": 0.7453013740136284
+     }
+    },
+    "state_bytes_sum": {
+     "innerK": 26517504,
+     "innerV": 26517504,
+     "conv": 1769472,
+     "ssm": 67108864,
+     "q": 32768,
+     "encoder_KV": 12812288,
+     "ema": 32768,
+     "decoder_KV": 12812288,
+     "anchor": 16384,
+     "total_tensor_bytes": 147619840
+    },
+    "both": 5,
+    "correct": 13
+   },
+   "strict_dense": {
+    "kl": 2.093523960508436,
+    "nll": 2.6744743926665606,
+    "top1": 0.470703125,
+    "per_source": {
+     "G": {
+      "kl": 1.8063231540043387,
+      "nll": 2.5466015826125243
+     },
+     "W": {
+      "kl": 2.3807247670125333,
+      "nll": 2.8023472027205973
+     }
+    },
+    "state_bytes_sum": {
+     "innerK": 103673856,
+     "innerV": 103673856,
+     "anchor": 16384,
+     "total_tensor_bytes": 207364096
+    },
+    "both": 3,
+    "correct": 12
+   },
+   "strict_raw": {
+    "kl": 1.856884353147164,
+    "nll": 2.4173517447092316,
+    "top1": 0.4375,
+    "per_source": {
+     "G": {
+      "kl": 1.088144643572471,
+      "nll": 1.8216611107077842
+     },
+     "W": {
+      "kl": 2.6256240627218563,
+      "nll": 3.0130423787106793
+     }
+    },
+    "state_bytes_sum": {
+     "innerK": 26517504,
+     "innerV": 26517504,
+     "anchor": 16384,
+     "total_tensor_bytes": 53051392
+    },
+    "both": 1,
+    "correct": 8
+   },
+   "strict_B": {
+    "kl": 1.4392835199923353,
+    "nll": 2.0396359041399807,
+    "top1": 0.5625,
+    "per_source": {
+     "G": {
+      "kl": 0.9359716864714588,
+      "nll": 1.7342662368863704
+     },
+     "W": {
+      "kl": 1.9425953535132117,
+      "nll": 2.3450055713935907
+     }
+    },
+    "state_bytes_sum": {
+     "innerK": 26517504,
+     "innerV": 26517504,
+     "anchor": 16384,
+     "total_tensor_bytes": 53051392
+    },
+    "both": 4,
+    "correct": 14
+   },
+   "strict_mean": {
+    "kl": 3.015245434770299,
+    "nll": 3.529749843813616,
+    "top1": 0.435546875,
+    "per_source": {
+     "G": {
+      "kl": 2.5020501918006195,
+      "nll": 3.233365812574663
+     },
+     "W": {
+      "kl": 3.5284406777399786,
+      "nll": 3.826133875052569
+     }
+    },
+    "state_bytes_sum": {
+     "innerK": 26517504,
+     "innerV": 26517504,
+     "anchor": 16384,
+     "total_tensor_bytes": 53051392
+    },
+    "both": 0,
+    "correct": 7
+   }
+  }
+ },
+ "rows": [
+  {
+   "source": "G",
+   "index": 0,
+   "doc": 55,
+   "sha": "d09f330864dc295316912d577fc427829ac6ffd26f83ad1d13e3292184668478",
+   "n": 177,
+   "groups": 44,
+   "tail": 1,
+   "first_stage": 382,
+   "suffix_bytes": 128,
+   "encode_sec": 1.687000000005355,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.75,
+     "prefix_trace": [
+      177,
+      177,
+      177,
+      177,
+      0,
+      177,
+      177,
+      177,
+      177
+     ],
+     "positions": 177,
+     "outer": {
+      "state": {
+       "innerK": 28274688,
+       "innerV": 28274688,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3129344,
+       "ema": 8192,
+       "decoder_KV": 3129344,
+       "anchor": 4096,
+       "total_tensor_bytes": 80048128
+      },
+      "resume_sec": 0.1879999999946449,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       177,
+       23,
+       200,
+       200,
+       200
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 200,
+      "kl": 0.0,
+      "nll": 0.49646475157257997,
+      "top1": 1.0
+     },
+     "strict": {
+      "state": {
+       "innerK": 28274688,
+       "innerV": 28274688,
+       "anchor": 4096,
+       "total_tensor_bytes": 56553472
+      },
+      "resume_sec": 0.25,
+      "suffix_trace": [
+       25,
+       25,
+       25,
+       25,
+       177,
+       25,
+       202,
+       202,
+       202
+      ],
+      "suffix_new_rows": 25,
+      "attended_rows": 202,
+      "kl": 2.969354047108933,
+      "nll": 3.5590548704024565,
+      "top1": 0.296875
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.39100000000325963,
+     "prefix_trace": [
+      45,
+      45,
+      45,
+      45,
+      0,
+      45,
+      45,
+      45,
+      45
+     ],
+     "positions": 45,
+     "outer": {
+      "state": {
+       "innerK": 7188480,
+       "innerV": 7188480,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3129344,
+       "ema": 8192,
+       "decoder_KV": 3129344,
+       "anchor": 4096,
+       "total_tensor_bytes": 37875712
+      },
+      "resume_sec": 0.20300000000133878,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       45,
+       23,
+       68,
+       68,
+       68
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 68,
+      "kl": 0.3708852957289732,
+      "nll": 0.8889525032861546,
+      "top1": 0.765625
+     },
+     "strict": {
+      "state": {
+       "innerK": 7188480,
+       "innerV": 7188480,
+       "anchor": 4096,
+       "total_tensor_bytes": 14381056
+      },
+      "resume_sec": 0.18699999999807915,
+      "suffix_trace": [
+       25,
+       25,
+       25,
+       25,
+       45,
+       25,
+       70,
+       70,
+       70
+      ],
+      "suffix_new_rows": 25,
+      "attended_rows": 70,
+      "kl": 1.0695345327431098,
+      "nll": 1.6869799537223373,
+      "top1": 0.5859375
+     }
+    },
+    "B": {
+     "prefill_sec": 0.39099999999598367,
+     "prefix_trace": [
+      45,
+      45,
+      45,
+      45,
+      0,
+      45,
+      45,
+      45,
+      45
+     ],
+     "positions": 45,
+     "outer": {
+      "state": {
+       "innerK": 7188480,
+       "innerV": 7188480,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3129344,
+       "ema": 8192,
+       "decoder_KV": 3129344,
+       "anchor": 4096,
+       "total_tensor_bytes": 37875712
+      },
+      "resume_sec": 0.1870000000053551,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       45,
+       23,
+       68,
+       68,
+       68
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 68,
+      "kl": 0.412556905440813,
+      "nll": 0.898531942771218,
+      "top1": 0.734375
+     },
+     "strict": {
+      "state": {
+       "innerK": 7188480,
+       "innerV": 7188480,
+       "anchor": 4096,
+       "total_tensor_bytes": 14381056
+      },
+      "resume_sec": 0.1879999999946449,
+      "suffix_trace": [
+       25,
+       25,
+       25,
+       25,
+       45,
+       25,
+       70,
+       70,
+       70
+      ],
+      "suffix_new_rows": 25,
+      "attended_rows": 70,
+      "kl": 1.0318976656796337,
+      "nll": 1.6532032403316328,
+      "top1": 0.6328125
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.4530000000013388,
+     "prefix_trace": [
+      45,
+      45,
+      45,
+      45,
+      0,
+      45,
+      45,
+      45,
+      45
+     ],
+     "positions": 45,
+     "outer": {
+      "state": {
+       "innerK": 7188480,
+       "innerV": 7188480,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3129344,
+       "ema": 8192,
+       "decoder_KV": 3129344,
+       "anchor": 4096,
+       "total_tensor_bytes": 37875712
+      },
+      "resume_sec": 0.17199999999866122,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       45,
+       23,
+       68,
+       68,
+       68
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 68,
+      "kl": 0.4151645405411257,
+      "nll": 0.9088732484714874,
+      "top1": 0.734375
+     },
+     "strict": {
+      "state": {
+       "innerK": 7188480,
+       "innerV": 7188480,
+       "anchor": 4096,
+       "total_tensor_bytes": 14381056
+      },
+      "resume_sec": 0.2190000000045984,
+      "suffix_trace": [
+       25,
+       25,
+       25,
+       25,
+       45,
+       25,
+       70,
+       70,
+       70
+      ],
+      "suffix_new_rows": 25,
+      "attended_rows": 70,
+      "kl": 0.953404242364698,
+      "nll": 1.4798567124931707,
+      "top1": 0.625
+     }
+    }
+   },
+   "dense_vs_previous_KL": 1.1522934312876758e-12,
+   "outer_future_max_abs": 0.0,
+   "seam_test": {
+    "outer": {
+     "poison_max_abs": 0.0,
+     "zero_V_later_max_abs": 9.068314552307129
+    },
+    "strict": {
+     "poison_max_abs": 0.0,
+     "zero_V_later_max_abs": 7.10963249206543
+    },
+    "zero_outer_ssm_max_abs": 7.929314613342285,
+    "strict_poison_outer_max_abs": 0.0,
+    "strict_future_max_abs": 0.0
+   },
+   "seconds": 8.687000000005355
+  },
+  {
+   "source": "G",
+   "index": 8,
+   "doc": 345,
+   "sha": "17b2a0c540135c3d981e6e24cbfef060bd2e1bc91abd22065138621b5480796d",
+   "n": 189,
+   "groups": 47,
+   "tail": 1,
+   "first_stage": 432,
+   "suffix_bytes": 128,
+   "encode_sec": 0.23400000000401633,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.7039999999979045,
+     "prefix_trace": [
+      189,
+      189,
+      189,
+      189,
+      0,
+      189,
+      189,
+      189,
+      189
+     ],
+     "positions": 189,
+     "outer": {
+      "state": {
+       "innerK": 30191616,
+       "innerV": 30191616,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3538944,
+       "ema": 8192,
+       "decoder_KV": 3538944,
+       "anchor": 4096,
+       "total_tensor_bytes": 84701184
+      },
+      "resume_sec": 0.18699999999807915,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       189,
+       23,
+       212,
+       212,
+       212
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 212,
+      "kl": 0.0,
+      "nll": 0.9579918891334893,
+      "top1": 1.0
+     },
+     "strict": {
+      "state": {
+       "innerK": 30191616,
+       "innerV": 30191616,
+       "anchor": 4096,
+       "total_tensor_bytes": 60387328
+      },
+      "resume_sec": 0.18800000000192085,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       189,
+       23,
+       212,
+       212,
+       212
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 212,
+      "kl": 0.6432922608997448,
+      "nll": 1.5341482948225922,
+      "top1": 0.6484375
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      48,
+      48,
+      48,
+      48,
+      0,
+      48,
+      48,
+      48,
+      48
+     ],
+     "positions": 48,
+     "outer": {
+      "state": {
+       "innerK": 7667712,
+       "innerV": 7667712,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3538944,
+       "ema": 8192,
+       "decoder_KV": 3538944,
+       "anchor": 4096,
+       "total_tensor_bytes": 39653376
+      },
+      "resume_sec": 0.18800000000192085,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       48,
+       23,
+       71,
+       71,
+       71
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 71,
+      "kl": 0.4547792604839083,
+      "nll": 1.3729003333675551,
+      "top1": 0.6328125
+     },
+     "strict": {
+      "state": {
+       "innerK": 7667712,
+       "innerV": 7667712,
+       "anchor": 4096,
+       "total_tensor_bytes": 15339520
+      },
+      "resume_sec": 0.18800000000192085,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       48,
+       23,
+       71,
+       71,
+       71
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 71,
+      "kl": 1.1067547544018326,
+      "nll": 1.9563422676932312,
+      "top1": 0.46875
+     }
+    },
+    "B": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      48,
+      48,
+      48,
+      48,
+      0,
+      48,
+      48,
+      48,
+      48
+     ],
+     "positions": 48,
+     "outer": {
+      "state": {
+       "innerK": 7667712,
+       "innerV": 7667712,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3538944,
+       "ema": 8192,
+       "decoder_KV": 3538944,
+       "anchor": 4096,
+       "total_tensor_bytes": 39653376
+      },
+      "resume_sec": 0.1879999999946449,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       48,
+       23,
+       71,
+       71,
+       71
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 71,
+      "kl": 0.3576585339734688,
+      "nll": 1.2433815579186094,
+      "top1": 0.75
+     },
+     "strict": {
+      "state": {
+       "innerK": 7667712,
+       "innerV": 7667712,
+       "anchor": 4096,
+       "total_tensor_bytes": 15339520
+      },
+      "resume_sec": 0.1870000000053551,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       48,
+       23,
+       71,
+       71,
+       71
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 71,
+      "kl": 0.8400457072632839,
+      "nll": 1.8153292334411082,
+      "top1": 0.609375
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.40600000000267755,
+     "prefix_trace": [
+      48,
+      48,
+      48,
+      48,
+      0,
+      48,
+      48,
+      48,
+      48
+     ],
+     "positions": 48,
+     "outer": {
+      "state": {
+       "innerK": 7667712,
+       "innerV": 7667712,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3538944,
+       "ema": 8192,
+       "decoder_KV": 3538944,
+       "anchor": 4096,
+       "total_tensor_bytes": 39653376
+      },
+      "resume_sec": 0.17199999999866122,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       48,
+       23,
+       71,
+       71,
+       71
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 71,
+      "kl": 0.4372843597147201,
+      "nll": 1.2797538769614782,
+      "top1": 0.65625
+     },
+     "strict": {
+      "state": {
+       "innerK": 7667712,
+       "innerV": 7667712,
+       "anchor": 4096,
+       "total_tensor_bytes": 15339520
+      },
+      "resume_sec": 0.18699999999807915,
+      "suffix_trace": [
+       23,
+       23,
+       23,
+       23,
+       48,
+       23,
+       71,
+       71,
+       71
+      ],
+      "suffix_new_rows": 23,
+      "attended_rows": 71,
+      "kl": 4.050696141236541,
+      "nll": 4.986874912656155,
+      "top1": 0.2265625
+     }
+    }
+   },
+   "seconds": 3.6560000000026776
+  },
+  {
+   "source": "W",
+   "index": 0,
+   "doc": 20464688,
+   "sha": "863c68fee208d261f3c46ebfdb8e3770c838f9285e4151aed6fa67fb98e07f38",
+   "n": 148,
+   "groups": 37,
+   "tail": 0,
+   "first_stage": 404,
+   "suffix_bytes": 128,
+   "encode_sec": 0.23400000000401633,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6569999999992433,
+     "prefix_trace": [
+      148,
+      148,
+      148,
+      148,
+      0,
+      148,
+      148,
+      148,
+      148
+     ],
+     "positions": 148,
+     "outer": {
+      "state": {
+       "innerK": 23642112,
+       "innerV": 23642112,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3309568,
+       "ema": 8192,
+       "decoder_KV": 3309568,
+       "anchor": 4096,
+       "total_tensor_bytes": 71143424
+      },
+      "resume_sec": 0.17100000000209548,
+      "suffix_trace": [
+       15,
+       15,
+       15,
+       15,
+       148,
+       15,
+       163,
+       163,
+       163
+      ],
+      "suffix_new_rows": 15,
+      "attended_rows": 163,
+      "kl": 0.0,
+      "nll": 0.3145733107092053,
+      "top1": 1.0
+     },
+     "strict": {
+      "state": {
+       "innerK": 23642112,
+       "innerV": 23642112,
+       "anchor": 4096,
+       "total_tensor_bytes": 47288320
+      },
+      "resume_sec": 0.18800000000192085,
+      "suffix_trace": [
+       15,
+       15,
+       15,
+       15,
+       148,
+       15,
+       163,
+       163,
+       163
+      ],
+      "suffix_new_rows": 15,
+      "attended_rows": 163,
+      "kl": 0.7459281495328867,
+      "nll": 0.974982386468926,
+      "top1": 0.8125
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.3600000000005821,
+     "prefix_trace": [
+      37,
+      37,
+      37,
+      37,
+      0,
+      37,
+      37,
+      37,
+      37
+     ],
+     "positions": 37,
+     "outer": {
+      "state": {
+       "innerK": 5910528,
+       "innerV": 5910528,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3309568,
+       "ema": 8192,
+       "decoder_KV": 3309568,
+       "anchor": 4096,
+       "total_tensor_bytes": 35680256
+      },
+      "resume_sec": 0.18699999999807915,
+      "suffix_trace": [
+       15,
+       15,
+       15,
+       15,
+       37,
+       15,
+       52,
+       52,
+       52
+      ],
+      "suffix_new_rows": 15,
+      "attended_rows": 52,
+      "kl": 0.33830880225377297,
+      "nll": 0.691796994910999,
+      "top1": 0.84375
+     },
+     "strict": {
+      "state": {
+       "innerK": 5910528,
+       "innerV": 5910528,
+       "anchor": 4096,
+       "total_tensor_bytes": 11825152
+      },
+      "resume_sec": 0.20300000000133878,
+      "suffix_trace": [
+       15,
+       15,
+       15,
+       15,
+       37,
+       15,
+       52,
+       52,
+       52
+      ],
+      "suffix_new_rows": 15,
+      "attended_rows": 52,
+      "kl": 1.8915623229095209,
+      "nll": 2.239817959082025,
+      "top1": 0.4609375
+     }
+    },
+    "B": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      37,
+      37,
+      37,
+      37,
+      0,
+      37,
+      37,
+      37,
+      37
+     ],
+     "positions": 37,
+     "outer": {
+      "state": {
+       "innerK": 5910528,
+       "innerV": 5910528,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3309568,
+       "ema": 8192,
+       "decoder_KV": 3309568,
+       "anchor": 4096,
+       "total_tensor_bytes": 35680256
+      },
+      "resume_sec": 0.18800000000192085,
+      "suffix_trace": [
+       15,
+       15,
+       15,
+       15,
+       37,
+       15,
+       52,
+       52,
+       52
+      ],
+      "suffix_new_rows": 15,
+      "attended_rows": 52,
+      "kl": 0.20336599680411,
+      "nll": 0.5381146134065096,
+      "top1": 0.9140625
+     },
+     "strict": {
+      "state": {
+       "innerK": 5910528,
+       "innerV": 5910528,
+       "anchor": 4096,
+       "total_tensor_bytes": 11825152
+      },
+      "resume_sec": 0.20300000000133878,
+      "suffix_trace": [
+       15,
+       15,
+       15,
+       15,
+       37,
+       15,
+       52,
+       52,
+       52
+      ],
+      "suffix_new_rows": 15,
+      "attended_rows": 52,
+      "kl": 0.5680310857179424,
+      "nll": 0.9326878142586763,
+      "top1": 0.828125
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      37,
+      37,
+      37,
+      37,
+      0,
+      37,
+      37,
+      37,
+      37
+     ],
+     "positions": 37,
+     "outer": {
+      "state": {
+       "innerK": 5910528,
+       "innerV": 5910528,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3309568,
+       "ema": 8192,
+       "decoder_KV": 3309568,
+       "anchor": 4096,
+       "total_tensor_bytes": 35680256
+      },
+      "resume_sec": 0.18699999999807915,
+      "suffix_trace": [
+       15,
+       15,
+       15,
+       15,
+       37,
+       15,
+       52,
+       52,
+       52
+      ],
+      "suffix_new_rows": 15,
+      "attended_rows": 52,
+      "kl": 0.21346585717337027,
+      "nll": 0.5375991618976883,
+      "top1": 0.890625
+     },
+     "strict": {
+      "state": {
+       "innerK": 5910528,
+       "innerV": 5910528,
+       "anchor": 4096,
+       "total_tensor_bytes": 11825152
+      },
+      "resume_sec": 0.18800000000192085,
+      "suffix_trace": [
+       15,
+       15,
+       15,
+       15,
+       37,
+       15,
+       52,
+       52,
+       52
+      ],
+      "suffix_new_rows": 15,
+      "attended_rows": 52,
+      "kl": 3.6142164947680078,
+      "nll": 3.812436260953758,
+      "top1": 0.6875
+     }
+    }
+   },
+   "seconds": 3.547000000005937
+  },
+  {
+   "source": "W",
+   "index": 1,
+   "doc": 20562639,
+   "sha": "38d8f8a11410813f09f7e6ae94d2ad7a3a6e76c5d0f704d01b5dc69917a3103d",
+   "n": 135,
+   "groups": 33,
+   "tail": 3,
+   "first_stage": 346,
+   "suffix_bytes": 128,
+   "encode_sec": 0.23399999999674037,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6560000000026776,
+     "prefix_trace": [
+      135,
+      135,
+      135,
+      135,
+      0,
+      135,
+      135,
+      135,
+      135
+     ],
+     "positions": 135,
+     "outer": {
+      "state": {
+       "innerK": 21565440,
+       "innerV": 21565440,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2834432,
+       "ema": 8192,
+       "decoder_KV": 2834432,
+       "anchor": 4096,
+       "total_tensor_bytes": 66039808
+      },
+      "resume_sec": 0.20399999999790452,
+      "suffix_trace": [
+       13,
+       13,
+       13,
+       13,
+       135,
+       13,
+       148,
+       148,
+       148
+      ],
+      "suffix_new_rows": 13,
+      "attended_rows": 148,
+      "kl": 0.0,
+      "nll": 0.5597674206554593,
+      "top1": 1.0
+     },
+     "strict": {
+      "state": {
+       "innerK": 21565440,
+       "innerV": 21565440,
+       "anchor": 4096,
+       "total_tensor_bytes": 43134976
+      },
+      "resume_sec": 0.2180000000007567,
+      "suffix_trace": [
+       13,
+       13,
+       13,
+       13,
+       135,
+       13,
+       148,
+       148,
+       148
+      ],
+      "suffix_new_rows": 13,
+      "attended_rows": 148,
+      "kl": 4.01552138449218,
+      "nll": 4.629712018972269,
+      "top1": 0.125
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.39099999999598367,
+     "prefix_trace": [
+      36,
+      36,
+      36,
+      36,
+      0,
+      36,
+      36,
+      36,
+      36
+     ],
+     "positions": 36,
+     "outer": {
+      "state": {
+       "innerK": 5750784,
+       "innerV": 5750784,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2834432,
+       "ema": 8192,
+       "decoder_KV": 2834432,
+       "anchor": 4096,
+       "total_tensor_bytes": 34410496
+      },
+      "resume_sec": 0.1870000000053551,
+      "suffix_trace": [
+       13,
+       13,
+       13,
+       13,
+       36,
+       13,
+       49,
+       49,
+       49
+      ],
+      "suffix_new_rows": 13,
+      "attended_rows": 49,
+      "kl": 0.4466222568058664,
+      "nll": 0.9800874165822322,
+      "top1": 0.7265625
+     },
+     "strict": {
+      "state": {
+       "innerK": 5750784,
+       "innerV": 5750784,
+       "anchor": 4096,
+       "total_tensor_bytes": 11505664
+      },
+      "resume_sec": 0.1879999999946449,
+      "suffix_trace": [
+       13,
+       13,
+       13,
+       13,
+       36,
+       13,
+       49,
+       49,
+       49
+      ],
+      "suffix_new_rows": 13,
+      "attended_rows": 49,
+      "kl": 3.3596858025341922,
+      "nll": 3.786266798339333,
+      "top1": 0.234375
+     }
+    },
+    "B": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      36,
+      36,
+      36,
+      36,
+      0,
+      36,
+      36,
+      36,
+      36
+     ],
+     "positions": 36,
+     "outer": {
+      "state": {
+       "innerK": 5750784,
+       "innerV": 5750784,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2834432,
+       "ema": 8192,
+       "decoder_KV": 2834432,
+       "anchor": 4096,
+       "total_tensor_bytes": 34410496
+      },
+      "resume_sec": 0.1870000000053551,
+      "suffix_trace": [
+       13,
+       13,
+       13,
+       13,
+       36,
+       13,
+       49,
+       49,
+       49
+      ],
+      "suffix_new_rows": 13,
+      "attended_rows": 49,
+      "kl": 0.304619735398832,
+      "nll": 0.8365910412071519,
+      "top1": 0.8046875
+     },
+     "strict": {
+      "state": {
+       "innerK": 5750784,
+       "innerV": 5750784,
+       "anchor": 4096,
+       "total_tensor_bytes": 11505664
+      },
+      "resume_sec": 0.1879999999946449,
+      "suffix_trace": [
+       13,
+       13,
+       13,
+       13,
+       36,
+       13,
+       49,
+       49,
+       49
+      ],
+      "suffix_new_rows": 13,
+      "attended_rows": 49,
+      "kl": 3.317159621308481,
+      "nll": 3.7573233285285053,
+      "top1": 0.1796875
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      36,
+      36,
+      36,
+      36,
+      0,
+      36,
+      36,
+      36,
+      36
+     ],
+     "positions": 36,
+     "outer": {
+      "state": {
+       "innerK": 5750784,
+       "innerV": 5750784,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2834432,
+       "ema": 8192,
+       "decoder_KV": 2834432,
+       "anchor": 4096,
+       "total_tensor_bytes": 34410496
+      },
+      "resume_sec": 0.1870000000053551,
+      "suffix_trace": [
+       13,
+       13,
+       13,
+       13,
+       36,
+       13,
+       49,
+       49,
+       49
+      ],
+      "suffix_new_rows": 13,
+      "attended_rows": 49,
+      "kl": 0.42766090268356116,
+      "nll": 0.9530035861295685,
+      "top1": 0.71875
+     },
+     "strict": {
+      "state": {
+       "innerK": 5750784,
+       "innerV": 5750784,
+       "anchor": 4096,
+       "total_tensor_bytes": 11505664
+      },
+      "resume_sec": 0.1879999999946449,
+      "suffix_trace": [
+       13,
+       13,
+       13,
+       13,
+       36,
+       13,
+       49,
+       49,
+       49
+      ],
+      "suffix_new_rows": 13,
+      "attended_rows": 49,
+      "kl": 3.4426648607119494,
+      "nll": 3.83983148915138,
+      "top1": 0.203125
+     }
+    }
+   },
+   "seconds": 3.577999999994063
+  },
+  {
+   "source": "pairs",
+   "index": 0,
+   "pair": 0,
+   "task": "initials",
+   "alt": 66,
+   "sha": "59fc88956e5d726edea6a62c44f7928ecd519074cee301de35cf9d74022182a9",
+   "n": 156,
+   "groups": 39,
+   "tail": 0,
+   "first_stage": 366,
+   "suffix_bytes": 1,
+   "encode_sec": 0.25,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6720000000059372,
+     "prefix_trace": [
+      156,
+      156,
+      156,
+      156,
+      0,
+      156,
+      156,
+      156,
+      156
+     ],
+     "positions": 156,
+     "outer": {
+      "state": {
+       "innerK": 24920064,
+       "innerV": 24920064,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 73076736
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 156,
+      "kl": 0.0,
+      "nll": 1.4269015485238752,
+      "top1": 1.0,
+      "margin": 2.761190414428711
+     },
+     "strict": {
+      "state": {
+       "innerK": 24920064,
+       "innerV": 24920064,
+       "anchor": 4096,
+       "total_tensor_bytes": 49844224
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 156,
+      "kl": 11.0336083738016,
+      "nll": 21.24872051499909,
+      "top1": 0.0,
+      "margin": -9.702982902526855
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.35900000000401633,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 35696640
+      },
+      "resume_sec": 0.0319999999992433,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 1.3034288903975861,
+      "nll": 6.169687435965689,
+      "top1": 0.0,
+      "margin": -0.48825764656066895
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 22.374788315992173,
+      "nll": 26.908129705939608,
+      "top1": 0.0,
+      "margin": -4.365386962890625
+     }
+    },
+    "B": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 35696640
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 0.8096023051058542,
+      "nll": 3.218312825799428,
+      "top1": 0.0,
+      "margin": 2.681304693222046
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.0319999999992433,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 14.78950817018518,
+      "nll": 12.035036213746489,
+      "top1": 0.0,
+      "margin": 3.6753628253936768
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.35899999999674037,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 35696640
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 0.7801012398706865,
+      "nll": 3.5889256345631226,
+      "top1": 0.0,
+      "margin": 2.783278465270996
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 17.999925501179035,
+      "nll": 20.82567825147445,
+      "top1": 0.0,
+      "margin": -0.3420312702655792
+     }
+    }
+   },
+   "seconds": 2.1560000000026776
+  },
+  {
+   "source": "pairs",
+   "index": 1,
+   "pair": 0,
+   "task": "initials",
+   "alt": 65,
+   "sha": "ec1a70eb0ded99cb16cf7ab054c8ed2141f23cb20bf0949d3b017bde22f90869",
+   "n": 156,
+   "groups": 39,
+   "tail": 0,
+   "first_stage": 366,
+   "suffix_bytes": 1,
+   "encode_sec": 0.23500000000058208,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6560000000026776,
+     "prefix_trace": [
+      156,
+      156,
+      156,
+      156,
+      0,
+      156,
+      156,
+      156,
+      156
+     ],
+     "positions": 156,
+     "outer": {
+      "state": {
+       "innerK": 24920064,
+       "innerV": 24920064,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 73076736
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 156,
+      "kl": 0.0,
+      "nll": 1.7755975208007622,
+      "top1": 1.0,
+      "margin": 1.254141092300415
+     },
+     "strict": {
+      "state": {
+       "innerK": 24920064,
+       "innerV": 24920064,
+       "anchor": 4096,
+       "total_tensor_bytes": 49844224
+      },
+      "resume_sec": 0.0319999999992433,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 156,
+      "kl": 6.373510880278563,
+      "nll": 7.521008075931328,
+      "top1": 0.0,
+      "margin": -0.9403998851776123
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 35696640
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 0.9435939923591773,
+      "nll": 5.338716323778529,
+      "top1": 0.0,
+      "margin": 1.221868634223938
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 13.844162459882046,
+      "nll": 13.251728571742126,
+      "top1": 0.0,
+      "margin": -1.052114486694336
+     }
+    },
+    "B": {
+     "prefill_sec": 0.39099999999598367,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 35696640
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 0.6945596562894981,
+      "nll": 3.1020620154971894,
+      "top1": 0.0,
+      "margin": 1.9533798694610596
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 14.92588101862258,
+      "nll": 15.278640455384732,
+      "top1": 0.0,
+      "margin": -4.562858581542969
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.39100000000325963,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 35696640
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 0.6937804455659106,
+      "nll": 3.7948928606843912,
+      "top1": 0.0,
+      "margin": 2.1087660789489746
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 17.128311961450713,
+      "nll": 19.284010049209854,
+      "top1": 0.0,
+      "margin": 0.8459462523460388
+     }
+    }
+   },
+   "seconds": 2.1560000000026776
+  },
+  {
+   "source": "pairs",
+   "index": 4,
+   "pair": 2,
+   "task": "initials",
+   "alt": 70,
+   "sha": "a1102fedf588fb6c0250b4996d0299a577ef6f613f2099e04593aa206a63629e",
+   "n": 156,
+   "groups": 39,
+   "tail": 0,
+   "first_stage": 366,
+   "suffix_bytes": 1,
+   "encode_sec": 0.23500000000058208,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.625,
+     "prefix_trace": [
+      156,
+      156,
+      156,
+      156,
+      0,
+      156,
+      156,
+      156,
+      156
+     ],
+     "positions": 156,
+     "outer": {
+      "state": {
+       "innerK": 24920064,
+       "innerV": 24920064,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 73076736
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 156,
+      "kl": 0.0,
+      "nll": 1.6529161145666371,
+      "top1": 1.0,
+      "margin": 2.1382126808166504
+     },
+     "strict": {
+      "state": {
+       "innerK": 24920064,
+       "innerV": 24920064,
+       "anchor": 4096,
+       "total_tensor_bytes": 49844224
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 156,
+      "kl": 8.819450662500435,
+      "nll": 12.184879848163714,
+      "top1": 0.0,
+      "margin": 3.0092833042144775
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 35696640
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 0.9735206462951251,
+      "nll": 6.008769790707362,
+      "top1": 0.0,
+      "margin": 0.7155187129974365
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 13.959670392135076,
+      "nll": 15.271126894338359,
+      "top1": 0.0,
+      "margin": -3.8536758422851562
+     }
+    },
+    "B": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 35696640
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 0.8112282254379628,
+      "nll": 3.357594729641349,
+      "top1": 0.0,
+      "margin": 3.378713607788086
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 12.292029813609767,
+      "nll": 14.803203490825506,
+      "top1": 0.0,
+      "margin": -4.7617645263671875
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.39100000000325963,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 35696640
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 0.7167617034871859,
+      "nll": 4.616719517018932,
+      "top1": 0.0,
+      "margin": 1.8653062582015991
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 7.493658011230574,
+      "nll": 6.09763106591592,
+      "top1": 0.0,
+      "margin": 5.12327766418457
+     }
+    }
+   },
+   "seconds": 2.110000000000582
+  },
+  {
+   "source": "pairs",
+   "index": 5,
+   "pair": 2,
+   "task": "initials",
+   "alt": 69,
+   "sha": "d76a372969098407b93ead257a49cd388989baca3c9694a603b9e823dc87171c",
+   "n": 157,
+   "groups": 39,
+   "tail": 1,
+   "first_stage": 366,
+   "suffix_bytes": 1,
+   "encode_sec": 0.23399999999674037,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.625,
+     "prefix_trace": [
+      157,
+      157,
+      157,
+      157,
+      0,
+      157,
+      157,
+      157,
+      157
+     ],
+     "positions": 157,
+     "outer": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 73396224
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 0.0,
+      "nll": 1.6695289019168569,
+      "top1": 1.0,
+      "margin": 2.1035995483398438
+     },
+     "strict": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "anchor": 4096,
+       "total_tensor_bytes": 50163712
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 14.281828370728153,
+      "nll": 20.780212997135962,
+      "top1": 0.0,
+      "margin": -4.834908962249756
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 1.038583458680195,
+      "nll": 5.93680654533424,
+      "top1": 0.0,
+      "margin": 0.6157605648040771
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 12.326424544799876,
+      "nll": 19.5560712931129,
+      "top1": 0.0,
+      "margin": -9.274870872497559
+     }
+    },
+    "B": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 0.8403630997705062,
+      "nll": 3.6725822227260814,
+      "top1": 0.0,
+      "margin": 2.5091774463653564
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 10.753945953696917,
+      "nll": 17.871973017381592,
+      "top1": 0.0,
+      "margin": -4.6182780265808105
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 0.727207855368483,
+      "nll": 4.874200642421343,
+      "top1": 0.0,
+      "margin": 0.7003228068351746
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 27.015227975602173,
+      "nll": 34.59169904552752,
+      "top1": 0.0,
+      "margin": -5.488701820373535
+     }
+    }
+   },
+   "seconds": 2.139999999999418
+  },
+  {
+   "source": "pairs",
+   "index": 8,
+   "pair": 4,
+   "task": "initials",
+   "alt": 75,
+   "sha": "61fa0f3a2740e584e1328e9361aa3e89a3bb15779b1101fffaca1290154f3060",
+   "n": 157,
+   "groups": 39,
+   "tail": 1,
+   "first_stage": 366,
+   "suffix_bytes": 1,
+   "encode_sec": 0.23400000000401633,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.625,
+     "prefix_trace": [
+      157,
+      157,
+      157,
+      157,
+      0,
+      157,
+      157,
+      157,
+      157
+     ],
+     "positions": 157,
+     "outer": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 73396224
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 0.0,
+      "nll": 1.5844553609509267,
+      "top1": 1.0,
+      "margin": 1.9134241342544556
+     },
+     "strict": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "anchor": 4096,
+       "total_tensor_bytes": 50163712
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 7.377670667732914,
+      "nll": 17.645907510190924,
+      "top1": 0.0,
+      "margin": -6.779382705688477
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.4059999999954016,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 1.0793200444503008,
+      "nll": 5.740898513915631,
+      "top1": 0.0,
+      "margin": 1.1457068920135498
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 5.627999013238126,
+      "nll": 0.9752858113162041,
+      "top1": 1.0,
+      "margin": 4.585772514343262
+     }
+    },
+    "B": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 0.5808522502324847,
+      "nll": 2.4378018487024766,
+      "top1": 0.0,
+      "margin": 3.3637614250183105
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 21.040775083265938,
+      "nll": 21.412183336373506,
+      "top1": 0.0,
+      "margin": 2.761735677719116
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 1.0044736513796735,
+      "nll": 5.411764086027311,
+      "top1": 0.0,
+      "margin": 0.8105232119560242
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 10.677042844490355,
+      "nll": 10.406103939831258,
+      "top1": 0.0,
+      "margin": -1.2721524238586426
+     }
+    }
+   },
+   "seconds": 2.1410000000032596
+  },
+  {
+   "source": "pairs",
+   "index": 9,
+   "pair": 4,
+   "task": "initials",
+   "alt": 74,
+   "sha": "bd268db043fdca21e6aca2bdaa965b46db5cf113e8d62f69198d1e924cf9cf83",
+   "n": 157,
+   "groups": 39,
+   "tail": 1,
+   "first_stage": 366,
+   "suffix_bytes": 1,
+   "encode_sec": 0.25,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6089999999967404,
+     "prefix_trace": [
+      157,
+      157,
+      157,
+      157,
+      0,
+      157,
+      157,
+      157,
+      157
+     ],
+     "positions": 157,
+     "outer": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 73396224
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 0.0,
+      "nll": 1.7170217716878156,
+      "top1": 1.0,
+      "margin": 1.5447168350219727
+     },
+     "strict": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "anchor": 4096,
+       "total_tensor_bytes": 50163712
+      },
+      "resume_sec": 0.030999999995401595,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 5.94390668996214,
+      "nll": 6.744511115921411,
+      "top1": 0.0,
+      "margin": 12.372359275817871
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.35900000000401633,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 0.9276024803040018,
+      "nll": 5.380154228135165,
+      "top1": 0.0,
+      "margin": 1.382899284362793
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 7.943612579002236,
+      "nll": 13.348658269719243,
+      "top1": 0.0,
+      "margin": -7.745880126953125
+     }
+    },
+    "B": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 0.5660248720000317,
+      "nll": 2.161885914961233,
+      "top1": 0.0,
+      "margin": 5.315255165100098
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 15.405830282372868,
+      "nll": 15.725622338691068,
+      "top1": 0.0,
+      "margin": 0.5184934139251709
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.4069999999992433,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 0.7641451273080396,
+      "nll": 4.326177924244638,
+      "top1": 0.0,
+      "margin": 2.974074363708496
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.0319999999992433,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 3.386476907425224,
+      "nll": 6.694704188302388,
+      "top1": 0.0,
+      "margin": 5.280039310455322
+     }
+    }
+   },
+   "seconds": 2.1719999999986612
+  },
+  {
+   "source": "pairs",
+   "index": 12,
+   "pair": 6,
+   "task": "initials",
+   "alt": 81,
+   "sha": "1cdb1d362896aa9fb5a47ed35dd9ee7f204ec6e53f3acd36296891c89f11a32c",
+   "n": 157,
+   "groups": 39,
+   "tail": 1,
+   "first_stage": 366,
+   "suffix_bytes": 1,
+   "encode_sec": 0.2180000000007567,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.625,
+     "prefix_trace": [
+      157,
+      157,
+      157,
+      157,
+      0,
+      157,
+      157,
+      157,
+      157
+     ],
+     "positions": 157,
+     "outer": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 73396224
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 0.0,
+      "nll": 1.365975286939425,
+      "top1": 1.0,
+      "margin": 2.9633255004882812
+     },
+     "strict": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "anchor": 4096,
+       "total_tensor_bytes": 50163712
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 10.559993743249684,
+      "nll": 14.684946668095286,
+      "top1": 0.0,
+      "margin": 0.21735656261444092
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 1.1697547656334693,
+      "nll": 5.444072419907382,
+      "top1": 0.0,
+      "margin": 2.349243640899658
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.030999999995401595,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 9.042216259141028,
+      "nll": 9.938957024579206,
+      "top1": 0.0,
+      "margin": 0.8829696178436279
+     }
+    },
+    "B": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 0.6329437643737711,
+      "nll": 2.6823014650554122,
+      "top1": 0.0,
+      "margin": 3.426781177520752
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 14.100792811418282,
+      "nll": 14.48746213579396,
+      "top1": 0.0,
+      "margin": 8.0308837890625
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.39100000000325963,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 1.039510709528853,
+      "nll": 5.028345497159882,
+      "top1": 0.0,
+      "margin": 1.9560881853103638
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 14.839799735987803,
+      "nll": 19.786452582064943,
+      "top1": 0.0,
+      "margin": -1.839137077331543
+     }
+    }
+   },
+   "seconds": 2.1560000000026776
+  },
+  {
+   "source": "pairs",
+   "index": 13,
+   "pair": 6,
+   "task": "initials",
+   "alt": 80,
+   "sha": "5d70495a977f56e37bd842735c86cf3bbc4cbaffafaa39b6765afdf55fe14697",
+   "n": 157,
+   "groups": 39,
+   "tail": 1,
+   "first_stage": 366,
+   "suffix_bytes": 1,
+   "encode_sec": 0.23399999999674037,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6560000000026776,
+     "prefix_trace": [
+      157,
+      157,
+      157,
+      157,
+      0,
+      157,
+      157,
+      157,
+      157
+     ],
+     "positions": 157,
+     "outer": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 73396224
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 0.0,
+      "nll": 1.702328036433712,
+      "top1": 1.0,
+      "margin": 1.8610928058624268
+     },
+     "strict": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "anchor": 4096,
+       "total_tensor_bytes": 50163712
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 8.105420136768327,
+      "nll": 18.552405134851185,
+      "top1": 0.0,
+      "margin": -7.420868873596191
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.4069999999992433,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 1.193298576130201,
+      "nll": 6.511357516782832,
+      "top1": 0.0,
+      "margin": -0.150041401386261
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 10.575196840220709,
+      "nll": 10.403541911067247,
+      "top1": 0.0,
+      "margin": 1.8964130878448486
+     }
+    },
+    "B": {
+     "prefill_sec": 0.4539999999979045,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 0.6663422438772418,
+      "nll": 2.363009673860347,
+      "top1": 0.0,
+      "margin": 3.7525758743286133
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 14.625874943298351,
+      "nll": 13.449413149961707,
+      "top1": 0.0,
+      "margin": 4.573747158050537
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.43699999999807915,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2998272,
+       "ema": 8192,
+       "decoder_KV": 2998272,
+       "anchor": 4096,
+       "total_tensor_bytes": 36016128
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 0.9546086471563849,
+      "nll": 5.488857546529253,
+      "top1": 0.0,
+      "margin": 0.3585958480834961
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 36.15793031021748,
+      "nll": 44.501701831821265,
+      "top1": 0.0,
+      "margin": -5.952683448791504
+     }
+    }
+   },
+   "seconds": 2.3439999999973224
+  },
+  {
+   "source": "pairs",
+   "index": 16,
+   "pair": 8,
+   "task": "race",
+   "alt": 65,
+   "sha": "f554b64d231b8b80ebd5baa65242e33bed5c2809ceba906f2f402cc17bdf57d0",
+   "n": 156,
+   "groups": 39,
+   "tail": 0,
+   "first_stage": 362,
+   "suffix_bytes": 1,
+   "encode_sec": 0.25,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6560000000026776,
+     "prefix_trace": [
+      156,
+      156,
+      156,
+      156,
+      0,
+      156,
+      156,
+      156,
+      156
+     ],
+     "positions": 156,
+     "outer": {
+      "state": {
+       "innerK": 24920064,
+       "innerV": 24920064,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2965504,
+       "ema": 8192,
+       "decoder_KV": 2965504,
+       "anchor": 4096,
+       "total_tensor_bytes": 73011200
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 156,
+      "kl": 0.0,
+      "nll": 0.9737108714228643,
+      "top1": 1.0,
+      "margin": 0.6690120697021484
+     },
+     "strict": {
+      "state": {
+       "innerK": 24920064,
+       "innerV": 24920064,
+       "anchor": 4096,
+       "total_tensor_bytes": 49844224
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 156,
+      "kl": 23.758135213526653,
+      "nll": 26.0711859752697,
+      "top1": 0.0,
+      "margin": 1.6807934045791626
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2965504,
+       "ema": 8192,
+       "decoder_KV": 2965504,
+       "anchor": 4096,
+       "total_tensor_bytes": 35631104
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 3.87304846612121,
+      "nll": 4.549338064156277,
+      "top1": 0.0,
+      "margin": 1.2018628120422363
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 17.336996564883226,
+      "nll": 18.609270325551083,
+      "top1": 0.0,
+      "margin": 0.04762077331542969
+     }
+    },
+    "B": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2965504,
+       "ema": 8192,
+       "decoder_KV": 2965504,
+       "anchor": 4096,
+       "total_tensor_bytes": 35631104
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 3.619439285110998,
+      "nll": 4.532960728040281,
+      "top1": 0.0,
+      "margin": 0.5810011625289917
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 4.658541849055776,
+      "nll": 6.335867194739211,
+      "top1": 0.0,
+      "margin": 0.5559792518615723
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.39100000000325963,
+     "prefix_trace": [
+      39,
+      39,
+      39,
+      39,
+      0,
+      39,
+      39,
+      39,
+      39
+     ],
+     "positions": 39,
+     "outer": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2965504,
+       "ema": 8192,
+       "decoder_KV": 2965504,
+       "anchor": 4096,
+       "total_tensor_bytes": 35631104
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 3.348209691853358,
+      "nll": 4.422153101320639,
+      "top1": 0.0,
+      "margin": 0.35865554213523865
+     },
+     "strict": {
+      "state": {
+       "innerK": 6230016,
+       "innerV": 6230016,
+       "anchor": 4096,
+       "total_tensor_bytes": 12464128
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 39,
+      "kl": 12.152875570832068,
+      "nll": 16.07358938233069,
+      "top1": 0.0,
+      "margin": -1.0585744380950928
+     }
+    }
+   },
+   "seconds": 2.186999999998079
+  },
+  {
+   "source": "pairs",
+   "index": 17,
+   "pair": 8,
+   "task": "race",
+   "alt": 66,
+   "sha": "f5b36dc94ff0ee0c01081ce406bee92e869d9f8aa5e014304295f613c43fb76b",
+   "n": 154,
+   "groups": 38,
+   "tail": 2,
+   "first_stage": 363,
+   "suffix_bytes": 1,
+   "encode_sec": 0.23400000000401633,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.5939999999973224,
+     "prefix_trace": [
+      154,
+      154,
+      154,
+      154,
+      0,
+      154,
+      154,
+      154,
+      154
+     ],
+     "positions": 154,
+     "outer": {
+      "state": {
+       "innerK": 24600576,
+       "innerV": 24600576,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2973696,
+       "ema": 8192,
+       "decoder_KV": 2973696,
+       "anchor": 4096,
+       "total_tensor_bytes": 72388608
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 154,
+      "kl": 0.0,
+      "nll": 0.9451597194489308,
+      "top1": 1.0,
+      "margin": 0.49866771697998047
+     },
+     "strict": {
+      "state": {
+       "innerK": 24600576,
+       "innerV": 24600576,
+       "anchor": 4096,
+       "total_tensor_bytes": 49205248
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 154,
+      "kl": 12.261312966529259,
+      "nll": 12.244525806806697,
+      "top1": 0.0,
+      "margin": 5.603397846221924
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2973696,
+       "ema": 8192,
+       "decoder_KV": 2973696,
+       "anchor": 4096,
+       "total_tensor_bytes": 35966976
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.8355876199560233,
+      "nll": 4.217456408975092,
+      "top1": 0.0,
+      "margin": -0.28549516201019287
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 7.422039174746641,
+      "nll": 11.199102689752658,
+      "top1": 0.0,
+      "margin": -2.7231931686401367
+     }
+    },
+    "B": {
+     "prefill_sec": 0.4069999999992433,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2973696,
+       "ema": 8192,
+       "decoder_KV": 2973696,
+       "anchor": 4096,
+       "total_tensor_bytes": 35966976
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.7785386843316937,
+      "nll": 3.9653577509213283,
+      "top1": 0.0,
+      "margin": 0.3248671293258667
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 12.412675621088955,
+      "nll": 15.634111587930757,
+      "top1": 0.0,
+      "margin": -3.37185001373291
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 2973696,
+       "ema": 8192,
+       "decoder_KV": 2973696,
+       "anchor": 4096,
+       "total_tensor_bytes": 35966976
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.5830676255380363,
+      "nll": 3.673039235452456,
+      "top1": 0.0,
+      "margin": 0.27622950077056885
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 15.97759056666172,
+      "nll": 20.310556056582694,
+      "top1": 0.0,
+      "margin": -7.214337348937988
+     }
+    }
+   },
+   "seconds": 2.1410000000032596
+  },
+  {
+   "source": "pairs",
+   "index": 36,
+   "pair": 18,
+   "task": "transfer",
+   "alt": 70,
+   "sha": "8e4e2255751f4d3eba3102d86946dc7d14f93b70167b87eb61052c4dc3b234c6",
+   "n": 160,
+   "groups": 40,
+   "tail": 0,
+   "first_stage": 370,
+   "suffix_bytes": 1,
+   "encode_sec": 0.25,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6089999999967404,
+     "prefix_trace": [
+      160,
+      160,
+      160,
+      160,
+      0,
+      160,
+      160,
+      160,
+      160
+     ],
+     "positions": 160,
+     "outer": {
+      "state": {
+       "innerK": 25559040,
+       "innerV": 25559040,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 74420224
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 160,
+      "kl": 0.0,
+      "nll": 1.6964216185171548,
+      "top1": 1.0,
+      "margin": 0.34932518005371094
+     },
+     "strict": {
+      "state": {
+       "innerK": 25559040,
+       "innerV": 25559040,
+       "anchor": 4096,
+       "total_tensor_bytes": 51122176
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 160,
+      "kl": 15.986346153922403,
+      "nll": 19.45396863329615,
+      "top1": 0.0,
+      "margin": -2.1921000480651855
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.39099999999598367,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 4.380696490582925,
+      "nll": 6.1583523391428745,
+      "top1": 0.0,
+      "margin": -0.4061165452003479
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 5.6777574738108845,
+      "nll": 9.654690173705347,
+      "top1": 0.0,
+      "margin": -2.750728130340576
+     }
+    },
+    "B": {
+     "prefill_sec": 0.40600000000267755,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 3.0234645493434,
+      "nll": 5.161449726141053,
+      "top1": 0.0,
+      "margin": -0.6152968406677246
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 8.659000763090145,
+      "nll": 15.749110847805369,
+      "top1": 0.0,
+      "margin": -5.366548538208008
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.2896874963115144,
+      "nll": 3.9334911169535256,
+      "top1": 0.0,
+      "margin": -1.174882411956787
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.030999999995401595,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 8.420558942610798,
+      "nll": 10.240704995704375,
+      "top1": 0.0,
+      "margin": -2.3305776119232178
+     }
+    }
+   },
+   "seconds": 2.1559999999954016
+  },
+  {
+   "source": "pairs",
+   "index": 37,
+   "pair": 18,
+   "task": "transfer",
+   "alt": 69,
+   "sha": "5624b56670322ad8280a4c38efffad0f96ba0e83b99200a6e4cbf7511f8a7549",
+   "n": 160,
+   "groups": 40,
+   "tail": 0,
+   "first_stage": 370,
+   "suffix_bytes": 1,
+   "encode_sec": 0.25,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6720000000059372,
+     "prefix_trace": [
+      160,
+      160,
+      160,
+      160,
+      0,
+      160,
+      160,
+      160,
+      160
+     ],
+     "positions": 160,
+     "outer": {
+      "state": {
+       "innerK": 25559040,
+       "innerV": 25559040,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 74420224
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 160,
+      "kl": 0.0,
+      "nll": 1.4182041569602846,
+      "top1": 1.0,
+      "margin": 0.643925666809082
+     },
+     "strict": {
+      "state": {
+       "innerK": 25559040,
+       "innerV": 25559040,
+       "anchor": 4096,
+       "total_tensor_bytes": 51122176
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 160,
+      "kl": 12.467072230106023,
+      "nll": 11.639210834820995,
+      "top1": 0.0,
+      "margin": 2.9840822219848633
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.4219999999986612,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 4.16080290388892,
+      "nll": 6.458724257408508,
+      "top1": 0.0,
+      "margin": -1.4026790857315063
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 7.651908858418198,
+      "nll": 12.562471184738405,
+      "top1": 0.0,
+      "margin": -0.9269483089447021
+     }
+    },
+    "B": {
+     "prefill_sec": 0.43699999999807915,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.5070355649506526,
+      "nll": 4.811456794080503,
+      "top1": 0.0,
+      "margin": -1.352278470993042
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 16.25067406435287,
+      "nll": 0.05705491652581664,
+      "top1": 1.0,
+      "margin": 26.90635108947754
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.43800000000192085,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.007430842124422,
+      "nll": 3.3737575317548947,
+      "top1": 0.0,
+      "margin": -0.9928560256958008
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 18.681706249564872,
+      "nll": 25.132466178414468,
+      "top1": 0.0,
+      "margin": -3.4959163665771484
+     }
+    }
+   },
+   "seconds": 2.375
+  },
+  {
+   "source": "pairs",
+   "index": 40,
+   "pair": 20,
+   "task": "transfer",
+   "alt": 75,
+   "sha": "175e89a2caa2970bdff2e88e1e4149d8a579b9202f0b3c75c10cc79e0577e15f",
+   "n": 160,
+   "groups": 40,
+   "tail": 0,
+   "first_stage": 370,
+   "suffix_bytes": 1,
+   "encode_sec": 0.2180000000007567,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6409999999959837,
+     "prefix_trace": [
+      160,
+      160,
+      160,
+      160,
+      0,
+      160,
+      160,
+      160,
+      160
+     ],
+     "positions": 160,
+     "outer": {
+      "state": {
+       "innerK": 25559040,
+       "innerV": 25559040,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 74420224
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 160,
+      "kl": 0.0,
+      "nll": 2.136812775386186,
+      "top1": 1.0,
+      "margin": 0.042827606201171875
+     },
+     "strict": {
+      "state": {
+       "innerK": 25559040,
+       "innerV": 25559040,
+       "anchor": 4096,
+       "total_tensor_bytes": 51122176
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 160,
+      "kl": 18.013361268548657,
+      "nll": 18.76571666488297,
+      "top1": 0.0,
+      "margin": -2.8091518878936768
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 3.866454187943727,
+      "nll": 6.815237776021609,
+      "top1": 0.0,
+      "margin": -1.2882804870605469
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 6.157627688388047,
+      "nll": 7.8557723966272945,
+      "top1": 0.0,
+      "margin": -0.7811646461486816
+     }
+    },
+    "B": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.292923338528983,
+      "nll": 4.231014865918355,
+      "top1": 0.0,
+      "margin": -0.2667064368724823
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 4.748443792512386,
+      "nll": 7.020473265013884,
+      "top1": 0.0,
+      "margin": 3.6826112270355225
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.0319999999992433,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 1.6466809236679951,
+      "nll": 3.270110518844051,
+      "top1": 0.0,
+      "margin": -1.3575397729873657
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 12.270579763735356,
+      "nll": 15.60901484126857,
+      "top1": 0.0,
+      "margin": -4.976030349731445
+     }
+    }
+   },
+   "seconds": 2.139999999999418
+  },
+  {
+   "source": "pairs",
+   "index": 41,
+   "pair": 20,
+   "task": "transfer",
+   "alt": 74,
+   "sha": "56fe0367ea46c5ed8f76473ae393a85ca3949e459b7d2fb5ec13b8478d8feabb",
+   "n": 160,
+   "groups": 40,
+   "tail": 0,
+   "first_stage": 370,
+   "suffix_bytes": 1,
+   "encode_sec": 0.23500000000058208,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6399999999994179,
+     "prefix_trace": [
+      160,
+      160,
+      160,
+      160,
+      0,
+      160,
+      160,
+      160,
+      160
+     ],
+     "positions": 160,
+     "outer": {
+      "state": {
+       "innerK": 25559040,
+       "innerV": 25559040,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 74420224
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 160,
+      "kl": 0.0,
+      "nll": 1.5123563667065894,
+      "top1": 1.0,
+      "margin": 0.5538692474365234
+     },
+     "strict": {
+      "state": {
+       "innerK": 25559040,
+       "innerV": 25559040,
+       "anchor": 4096,
+       "total_tensor_bytes": 51122176
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 160,
+      "kl": 11.797646692148405,
+      "nll": 12.58956398960955,
+      "top1": 0.0,
+      "margin": -1.454209566116333
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 4.12092131775373,
+      "nll": 6.7355196444320935,
+      "top1": 0.0,
+      "margin": -0.30604565143585205
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 6.288483139277009,
+      "nll": 7.153925898697819,
+      "top1": 0.0,
+      "margin": 2.4763307571411133
+     }
+    },
+    "B": {
+     "prefill_sec": 0.4069999999992433,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.96492474335909,
+      "nll": 5.1923941481301465,
+      "top1": 0.0,
+      "margin": -0.1243278980255127
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 6.790143381412041,
+      "nll": 13.800484966300516,
+      "top1": 0.0,
+      "margin": -1.2291117906570435
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.40600000000267755,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 1.7255609799474165,
+      "nll": 3.68776014715833,
+      "top1": 0.0,
+      "margin": -0.17368710041046143
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 9.784280981997082,
+      "nll": 8.72129317646103,
+      "top1": 0.0,
+      "margin": 5.569667816162109
+     }
+    }
+   },
+   "seconds": 2.1719999999986612
+  },
+  {
+   "source": "pairs",
+   "index": 44,
+   "pair": 22,
+   "task": "transfer",
+   "alt": 81,
+   "sha": "8808bf49613e8c3217a015dd684c86f528cdafac6b6b17f2953e95b4465f94f3",
+   "n": 159,
+   "groups": 39,
+   "tail": 3,
+   "first_stage": 370,
+   "suffix_bytes": 1,
+   "encode_sec": 0.23400000000401633,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6409999999959837,
+     "prefix_trace": [
+      159,
+      159,
+      159,
+      159,
+      0,
+      159,
+      159,
+      159,
+      159
+     ],
+     "positions": 159,
+     "outer": {
+      "state": {
+       "innerK": 25399296,
+       "innerV": 25399296,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 74100736
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 159,
+      "kl": 0.0,
+      "nll": 1.1981518351028408,
+      "top1": 1.0,
+      "margin": 1.6454195976257324
+     },
+     "strict": {
+      "state": {
+       "innerK": 25399296,
+       "innerV": 25399296,
+       "anchor": 4096,
+       "total_tensor_bytes": 50802688
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 159,
+      "kl": 8.770105072005132,
+      "nll": 9.502115713207516,
+      "top1": 0.0,
+      "margin": 1.8597170114517212
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      42,
+      42,
+      42,
+      42,
+      0,
+      42,
+      42,
+      42,
+      42
+     ],
+     "positions": 42,
+     "outer": {
+      "state": {
+       "innerK": 6709248,
+       "innerV": 6709248,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36720640
+      },
+      "resume_sec": 0.0319999999992433,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 42,
+      "kl": 3.394255279331098,
+      "nll": 5.683939242744234,
+      "top1": 0.0,
+      "margin": -0.2558831572532654
+     },
+     "strict": {
+      "state": {
+       "innerK": 6709248,
+       "innerV": 6709248,
+       "anchor": 4096,
+       "total_tensor_bytes": 13422592
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 42,
+      "kl": 12.632945527846088,
+      "nll": 17.2862305375374,
+      "top1": 0.0,
+      "margin": -4.452408313751221
+     }
+    },
+    "B": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      42,
+      42,
+      42,
+      42,
+      0,
+      42,
+      42,
+      42,
+      42
+     ],
+     "positions": 42,
+     "outer": {
+      "state": {
+       "innerK": 6709248,
+       "innerV": 6709248,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36720640
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 42,
+      "kl": 3.2606556838401994,
+      "nll": 5.340855888850983,
+      "top1": 0.0,
+      "margin": 0.4797811508178711
+     },
+     "strict": {
+      "state": {
+       "innerK": 6709248,
+       "innerV": 6709248,
+       "anchor": 4096,
+       "total_tensor_bytes": 13422592
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 42,
+      "kl": 9.271172310724694,
+      "nll": 10.629753113039659,
+      "top1": 0.0,
+      "margin": 4.511517524719238
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.39099999999598367,
+     "prefix_trace": [
+      42,
+      42,
+      42,
+      42,
+      0,
+      42,
+      42,
+      42,
+      42
+     ],
+     "positions": 42,
+     "outer": {
+      "state": {
+       "innerK": 6709248,
+       "innerV": 6709248,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36720640
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 42,
+      "kl": 3.0110609890109687,
+      "nll": 5.305850249699011,
+      "top1": 0.0,
+      "margin": 0.4746687412261963
+     },
+     "strict": {
+      "state": {
+       "innerK": 6709248,
+       "innerV": 6709248,
+       "anchor": 4096,
+       "total_tensor_bytes": 13422592
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 42,
+      "kl": 8.291211112664767,
+      "nll": 10.812639053915516,
+      "top1": 0.0,
+      "margin": -10.629342079162598
+     }
+    }
+   },
+   "seconds": 2.1410000000032596
+  },
+  {
+   "source": "pairs",
+   "index": 45,
+   "pair": 22,
+   "task": "transfer",
+   "alt": 80,
+   "sha": "401cdec50f38f21cdb6d1ac4db474562ebd72673168c64364ae2d172e3a1859a",
+   "n": 160,
+   "groups": 40,
+   "tail": 0,
+   "first_stage": 370,
+   "suffix_bytes": 1,
+   "encode_sec": 0.23399999999674037,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6410000000032596,
+     "prefix_trace": [
+      160,
+      160,
+      160,
+      160,
+      0,
+      160,
+      160,
+      160,
+      160
+     ],
+     "positions": 160,
+     "outer": {
+      "state": {
+       "innerK": 25559040,
+       "innerV": 25559040,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 74420224
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 160,
+      "kl": 0.0,
+      "nll": 1.2062891278929329,
+      "top1": 1.0,
+      "margin": 0.6702213287353516
+     },
+     "strict": {
+      "state": {
+       "innerK": 25559040,
+       "innerV": 25559040,
+       "anchor": 4096,
+       "total_tensor_bytes": 51122176
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 160,
+      "kl": 5.780389179269305,
+      "nll": 9.366828261829315,
+      "top1": 0.0,
+      "margin": -3.91481876373291
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.40600000000267755,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 4.312300541078913,
+      "nll": 7.429779599418879,
+      "top1": 0.0,
+      "margin": -2.0963456630706787
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 10.520177549913653,
+      "nll": 14.615438436111248,
+      "top1": 0.0,
+      "margin": -2.564519166946411
+     }
+    },
+    "B": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.1817811461729173,
+      "nll": 5.02146572839083,
+      "top1": 0.0,
+      "margin": -2.2453970909118652
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 9.664339486104343,
+      "nll": 9.903304718764497,
+      "top1": 0.0,
+      "margin": 1.8580228090286255
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.4059999999954016,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3031040,
+       "ema": 8192,
+       "decoder_KV": 3031040,
+       "anchor": 4096,
+       "total_tensor_bytes": 36081664
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.40902426463391,
+      "nll": 5.059580690219124,
+      "top1": 0.0,
+      "margin": -3.044175624847412
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 43.218203544361195,
+      "nll": 44.67564821243286,
+      "top1": 0.0,
+      "margin": -0.9115595817565918
+     }
+    }
+   },
+   "seconds": 2.1719999999986612
+  },
+  {
+   "source": "pairs",
+   "index": 50,
+   "pair": 25,
+   "task": "binding",
+   "alt": 68,
+   "sha": "09bd6d21835c5a919368c20140b25ad5572894ef40e081351b551413050c1805",
+   "n": 158,
+   "groups": 39,
+   "tail": 2,
+   "first_stage": 372,
+   "suffix_bytes": 1,
+   "encode_sec": 0.21899999999732245,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.625,
+     "prefix_trace": [
+      158,
+      158,
+      158,
+      158,
+      0,
+      158,
+      158,
+      158,
+      158
+     ],
+     "positions": 158,
+     "outer": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 73814016
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 0.0,
+      "nll": 1.5268714608859288,
+      "top1": 1.0,
+      "margin": 0.9178624153137207
+     },
+     "strict": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "anchor": 4096,
+       "total_tensor_bytes": 50483200
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 7.653970421112477,
+      "nll": 8.632372576696476,
+      "top1": 0.0,
+      "margin": -3.1555299758911133
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.9911174548748907,
+      "nll": 5.524493388703381,
+      "top1": 0.0,
+      "margin": -1.244415283203125
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.030999999995401595,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 26.870475599220107,
+      "nll": 19.222079307370354,
+      "top1": 0.0,
+      "margin": 11.893966674804688
+     }
+    },
+    "B": {
+     "prefill_sec": 0.39100000000325963,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.3517985560475467,
+      "nll": 5.132082089206833,
+      "top1": 0.0,
+      "margin": -1.3239445686340332
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 7.907928809200175,
+      "nll": 6.849625371485919,
+      "top1": 0.0,
+      "margin": -2.704523801803589
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.4219999999986612,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.0185439330373294,
+      "nll": 4.459790204149257,
+      "top1": 0.0,
+      "margin": -1.1980329751968384
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 8.211647494780765,
+      "nll": 8.11624678426372,
+      "top1": 0.0,
+      "margin": 3.075789451599121
+     }
+    }
+   },
+   "seconds": 2.1719999999986612
+  },
+  {
+   "source": "pairs",
+   "index": 51,
+   "pair": 25,
+   "task": "binding",
+   "alt": 67,
+   "sha": "3aa86fca9e164f4674f5c2703f9651671efc80191823c2398560c5f860a27e75",
+   "n": 158,
+   "groups": 39,
+   "tail": 2,
+   "first_stage": 372,
+   "suffix_bytes": 1,
+   "encode_sec": 0.25,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6719999999986612,
+     "prefix_trace": [
+      158,
+      158,
+      158,
+      158,
+      0,
+      158,
+      158,
+      158,
+      158
+     ],
+     "positions": 158,
+     "outer": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 73814016
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 0.0,
+      "nll": 1.2887059387333633,
+      "top1": 1.0,
+      "margin": 0.7020492553710938
+     },
+     "strict": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "anchor": 4096,
+       "total_tensor_bytes": 50483200
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 7.395010097913725,
+      "nll": 11.397217370797716,
+      "top1": 0.0,
+      "margin": -2.560894727706909
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.40600000000267755,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.950435764748139,
+      "nll": 5.289071509315111,
+      "top1": 0.0,
+      "margin": -1.1399034261703491
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 26.55599007454244,
+      "nll": 29.77780042910218,
+      "top1": 0.0,
+      "margin": -11.728657722473145
+     }
+    },
+    "B": {
+     "prefill_sec": 0.39100000000325963,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.5676802358126816,
+      "nll": 5.147747220000352,
+      "top1": 0.0,
+      "margin": -0.8320918083190918
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 6.255339442511888,
+      "nll": 3.70583495459339,
+      "top1": 0.0,
+      "margin": 4.00507116317749
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.4219999999986612,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.187295156333399,
+      "nll": 4.762419724343635,
+      "top1": 0.0,
+      "margin": -1.40975022315979
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 7.738377318201841,
+      "nll": 9.838781660604381,
+      "top1": 0.0,
+      "margin": -0.1836618334054947
+     }
+    }
+   },
+   "seconds": 2.2190000000045984
+  },
+  {
+   "source": "pairs",
+   "index": 54,
+   "pair": 27,
+   "task": "binding",
+   "alt": 72,
+   "sha": "dbd9753e2d6e6d9470e9dc832945cd6369baf4b7c3f348d45f3e0c77c95fd656",
+   "n": 158,
+   "groups": 39,
+   "tail": 2,
+   "first_stage": 372,
+   "suffix_bytes": 1,
+   "encode_sec": 0.23399999999674037,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6410000000032596,
+     "prefix_trace": [
+      158,
+      158,
+      158,
+      158,
+      0,
+      158,
+      158,
+      158,
+      158
+     ],
+     "positions": 158,
+     "outer": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 73814016
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 0.0,
+      "nll": 1.272140992571676,
+      "top1": 1.0,
+      "margin": 1.3826813697814941
+     },
+     "strict": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "anchor": 4096,
+       "total_tensor_bytes": 50483200
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 11.572638671949482,
+      "nll": 12.374372763018195,
+      "top1": 0.0,
+      "margin": 0.5805890560150146
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.4069999999992433,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 3.0287063820447497,
+      "nll": 5.756160376101445,
+      "top1": 0.0,
+      "margin": -1.6874046325683594
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 34.06786731144121,
+      "nll": 37.49754637556082,
+      "top1": 0.0,
+      "margin": 1.7311837673187256
+     }
+    },
+    "B": {
+     "prefill_sec": 0.4219999999986612,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.2018222520278994,
+      "nll": 5.275196686563161,
+      "top1": 0.0,
+      "margin": -0.9644405841827393
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 26.798915056611595,
+      "nll": 31.27690175232261,
+      "top1": 0.0,
+      "margin": -6.86072301864624
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.4219999999986612,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 1.6486636426945398,
+      "nll": 4.202105360872594,
+      "top1": 0.0,
+      "margin": -1.4230122566223145
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 14.112562314827816,
+      "nll": 16.749449664086487,
+      "top1": 0.0,
+      "margin": -0.02805805206298828
+     }
+    }
+   },
+   "seconds": 2.2189999999973224
+  },
+  {
+   "source": "pairs",
+   "index": 55,
+   "pair": 27,
+   "task": "binding",
+   "alt": 71,
+   "sha": "63f9b3cd960f2ad448ec013be96f30097772fa2729a67fec2be106a6c6029b8b",
+   "n": 158,
+   "groups": 39,
+   "tail": 2,
+   "first_stage": 372,
+   "suffix_bytes": 1,
+   "encode_sec": 0.25,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.625,
+     "prefix_trace": [
+      158,
+      158,
+      158,
+      158,
+      0,
+      158,
+      158,
+      158,
+      158
+     ],
+     "positions": 158,
+     "outer": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 73814016
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 0.0,
+      "nll": 1.5956680723711043,
+      "top1": 1.0,
+      "margin": 1.1227316856384277
+     },
+     "strict": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "anchor": 4096,
+       "total_tensor_bytes": 50483200
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 10.598459004881978,
+      "nll": 11.115913335474866,
+      "top1": 0.0,
+      "margin": -1.290428876876831
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.908499271297962,
+      "nll": 5.305451131500254,
+      "top1": 0.0,
+      "margin": -0.5633705854415894
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 34.23712208551327,
+      "nll": 39.2327257401305,
+      "top1": 0.0,
+      "margin": -1.1902365684509277
+     }
+    },
+    "B": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.052192661037363,
+      "nll": 5.253599635152224,
+      "top1": 0.0,
+      "margin": -1.0007917881011963
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 29.53741927050486,
+      "nll": 29.262903452427672,
+      "top1": 0.0,
+      "margin": 6.007706642150879
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 1.4246576254471264,
+      "nll": 4.0834794876818306,
+      "top1": 0.0,
+      "margin": -1.449264407157898
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 14.478858563597615,
+      "nll": 17.584260068867096,
+      "top1": 0.0,
+      "margin": 1.0432562828063965
+     }
+    }
+   },
+   "seconds": 2.139999999999418
+  },
+  {
+   "source": "pairs",
+   "index": 56,
+   "pair": 28,
+   "task": "binding",
+   "alt": 74,
+   "sha": "3ea592783493bb572883dca2617a5491f8e48b367e4bdb083c466b333438cc9c",
+   "n": 157,
+   "groups": 39,
+   "tail": 1,
+   "first_stage": 372,
+   "suffix_bytes": 1,
+   "encode_sec": 0.25,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.625,
+     "prefix_trace": [
+      157,
+      157,
+      157,
+      157,
+      0,
+      157,
+      157,
+      157,
+      157
+     ],
+     "positions": 157,
+     "outer": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 73494528
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 0.0,
+      "nll": 1.2396414742367328,
+      "top1": 1.0,
+      "margin": 0.6329441070556641
+     },
+     "strict": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "anchor": 4096,
+       "total_tensor_bytes": 50163712
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 12.158549647254166,
+      "nll": 16.99591816427789,
+      "top1": 0.0,
+      "margin": 1.5189332962036133
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.39099999999598367,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36114432
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.4045063604532695,
+      "nll": 4.024195547555898,
+      "top1": 0.0,
+      "margin": 1.758181095123291
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 7.7563408140831775,
+      "nll": 5.523102343387799,
+      "top1": 0.0,
+      "margin": 9.861801147460938
+     }
+    },
+    "B": {
+     "prefill_sec": 0.40600000000267755,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36114432
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.039605886572702,
+      "nll": 3.597799421330281,
+      "top1": 0.0,
+      "margin": 0.6779463887214661
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 10.659954703569518,
+      "nll": 15.86160332803584,
+      "top1": 0.0,
+      "margin": -3.4218335151672363
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.4069999999992433,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36114432
+      },
+      "resume_sec": 0.030999999995401595,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 1.7897392628767168,
+      "nll": 3.4816102761094845,
+      "top1": 0.0,
+      "margin": 0.8274665474891663
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 30.920109901992046,
+      "nll": 40.92924977062501,
+      "top1": 0.0,
+      "margin": -10.045259475708008
+     }
+    }
+   },
+   "seconds": 2.235000000000582
+  },
+  {
+   "source": "pairs",
+   "index": 57,
+   "pair": 28,
+   "task": "binding",
+   "alt": 75,
+   "sha": "1ddb38731ce37fb71e34244aed8b6e6f98a3a7517ef87ca02f0e0fc49630d8d8",
+   "n": 157,
+   "groups": 39,
+   "tail": 1,
+   "first_stage": 372,
+   "suffix_bytes": 1,
+   "encode_sec": 0.23399999999674037,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.6410000000032596,
+     "prefix_trace": [
+      157,
+      157,
+      157,
+      157,
+      0,
+      157,
+      157,
+      157,
+      157
+     ],
+     "positions": 157,
+     "outer": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 73494528
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 0.0,
+      "nll": 1.5168924063090998,
+      "top1": 1.0,
+      "margin": 0.004883289337158203
+     },
+     "strict": {
+      "state": {
+       "innerK": 25079808,
+       "innerV": 25079808,
+       "anchor": 4096,
+       "total_tensor_bytes": 50163712
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 157,
+      "kl": 13.350920716396644,
+      "nll": 17.019851763285846,
+      "top1": 0.0,
+      "margin": 2.222733974456787
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36114432
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.6362803680439835,
+      "nll": 4.752809647740297,
+      "top1": 0.0,
+      "margin": 0.960323691368103
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 8.794942396756982,
+      "nll": 16.156775148816898,
+      "top1": 0.0,
+      "margin": -9.472088813781738
+     }
+    },
+    "B": {
+     "prefill_sec": 0.4059999999954016,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36114432
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 3.403714089467985,
+      "nll": 6.0800339971260255,
+      "top1": 0.0,
+      "margin": -0.11774986982345581
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 12.44503063418547,
+      "nll": 15.725648657077391,
+      "top1": 0.0,
+      "margin": -2.150266647338867
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.3899999999994179,
+     "prefix_trace": [
+      40,
+      40,
+      40,
+      40,
+      0,
+      40,
+      40,
+      40,
+      40
+     ],
+     "positions": 40,
+     "outer": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36114432
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 2.1084104920319064,
+      "nll": 4.404283389507446,
+      "top1": 0.0,
+      "margin": -0.7477946281433105
+     },
+     "strict": {
+      "state": {
+       "innerK": 6389760,
+       "innerV": 6389760,
+       "anchor": 4096,
+       "total_tensor_bytes": 12783616
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 40,
+      "kl": 6.48434519671782,
+      "nll": 9.572549719658616,
+      "top1": 0.0,
+      "margin": -0.3769865036010742
+     }
+    }
+   },
+   "seconds": 2.2030000000013388
+  },
+  {
+   "source": "pairs",
+   "index": 62,
+   "pair": 31,
+   "task": "binding",
+   "alt": 83,
+   "sha": "a4db319350444aa9ecb3918d86a0783400cf243687de7cf0c1d269ed2dbe3ce9",
+   "n": 158,
+   "groups": 39,
+   "tail": 2,
+   "first_stage": 372,
+   "suffix_bytes": 1,
+   "encode_sec": 0.21899999999732245,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.625,
+     "prefix_trace": [
+      158,
+      158,
+      158,
+      158,
+      0,
+      158,
+      158,
+      158,
+      158
+     ],
+     "positions": 158,
+     "outer": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 73814016
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 0.0,
+      "nll": 1.484449162612149,
+      "top1": 1.0,
+      "margin": 0.5332503318786621
+     },
+     "strict": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "anchor": 4096,
+       "total_tensor_bytes": 50483200
+      },
+      "resume_sec": 0.030999999995401595,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 6.49433360300878,
+      "nll": 0.32752092796042254,
+      "top1": 1.0,
+      "margin": 9.572626113891602
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.01600000000325963,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 3.0437789194477625,
+      "nll": 6.14698748906131,
+      "top1": 0.0,
+      "margin": -1.9130867719650269
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 44.91129416114643,
+      "nll": 49.412934303283734,
+      "top1": 0.0,
+      "margin": -2.641125202178955
+     }
+    },
+    "B": {
+     "prefill_sec": 0.39100000000325963,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.260149176006312,
+      "nll": 4.986341843737284,
+      "top1": 0.0,
+      "margin": -1.0892300605773926
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 8.815844697376418,
+      "nll": 8.576644955280482,
+      "top1": 0.0,
+      "margin": 4.664210796356201
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.39100000000325963,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.3538263772932435,
+      "nll": 4.688745852108181,
+      "top1": 0.0,
+      "margin": -1.6342253684997559
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 12.839279141152412,
+      "nll": 8.517317841662747,
+      "top1": 0.0,
+      "margin": 7.9449591636657715
+     }
+    }
+   },
+   "seconds": 2.1409999999959837
+  },
+  {
+   "source": "pairs",
+   "index": 63,
+   "pair": 31,
+   "task": "binding",
+   "alt": 82,
+   "sha": "fdb1513fafc7746b1303541c534029da780b7296f809fe67619ea728f8fbfc87",
+   "n": 158,
+   "groups": 39,
+   "tail": 2,
+   "first_stage": 372,
+   "suffix_bytes": 1,
+   "encode_sec": 0.2190000000045984,
+   "arms": {
+    "dense": {
+     "prefill_sec": 0.625,
+     "prefix_trace": [
+      158,
+      158,
+      158,
+      158,
+      0,
+      158,
+      158,
+      158,
+      158
+     ],
+     "positions": 158,
+     "outer": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 73814016
+      },
+      "resume_sec": 0.014999999999417923,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 0.0,
+      "nll": 1.2421767543935904,
+      "top1": 1.0,
+      "margin": 0.9708657264709473
+     },
+     "strict": {
+      "state": {
+       "innerK": 25239552,
+       "innerV": 25239552,
+       "anchor": 4096,
+       "total_tensor_bytes": 50483200
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 158,
+      "kl": 18.43380020062645,
+      "nll": 20.081134189682867,
+      "top1": 0.0,
+      "margin": 0.6717791557312012
+     }
+    },
+    "raw": {
+     "prefill_sec": 0.35899999999674037,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.655780763190104,
+      "nll": 4.533304349458252,
+      "top1": 0.0,
+      "margin": 0.30810946226119995
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 26.52858852681717,
+      "nll": 30.250019452659643,
+      "top1": 0.0,
+      "margin": -0.17575834691524506
+     }
+    },
+    "B": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.031000000002677552,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 2.1825523235285567,
+      "nll": 4.23330246581181,
+      "top1": 0.0,
+      "margin": 0.15605169534683228
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.01599999999598367,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 7.462892367182958,
+      "nll": 5.999578607946482,
+      "top1": 0.0,
+      "margin": 2.941925525665283
+     }
+    },
+    "mean": {
+     "prefill_sec": 0.375,
+     "prefix_trace": [
+      41,
+      41,
+      41,
+      41,
+      0,
+      41,
+      41,
+      41,
+      41
+     ],
+     "positions": 41,
+     "outer": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "conv": 442368,
+       "ssm": 16777216,
+       "q": 8192,
+       "encoder_KV": 3047424,
+       "ema": 8192,
+       "decoder_KV": 3047424,
+       "anchor": 4096,
+       "total_tensor_bytes": 36433920
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 1.971299434606149,
+      "nll": 3.3893134412793176,
+      "top1": 0.0,
+      "margin": 0.11972010135650635
+     },
+     "strict": {
+      "state": {
+       "innerK": 6549504,
+       "innerV": 6549504,
+       "anchor": 4096,
+       "total_tensor_bytes": 13103104
+      },
+      "resume_sec": 0.0,
+      "suffix_trace": null,
+      "suffix_new_rows": 0,
+      "attended_rows": 41,
+      "kl": 12.108864794752403,
+      "nll": 13.833295879356442,
+      "top1": 0.0,
+      "margin": -4.685115814208984
+     }
+    }
+   },
+   "seconds": 2.1090000000040163
+  }
+ ],
+ "setup_sec": 7.0,
+ "invocation_sec": 78.89100000000326,
+ "peak_allocated": 4023357440
+}

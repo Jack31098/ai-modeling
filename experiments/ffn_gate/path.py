@@ -52,7 +52,7 @@ def shuffle_index(c,device):
     return torch.tensor(ix,device=device)
 
 class Engine:
-    def __init__(self,device="cuda"):
+    def __init__(self,device="cuda",*,compact_only=False):
         torch.set_num_threads(6)
         self.model=model(device)
         self.w=w=self.model.w
@@ -64,12 +64,12 @@ class Engine:
         self.weights=[]
         for j,name in enumerate(INNER):
             D=w[name+".fc2.weight"]
-            M,b=merged_down(D,p,st,j,.25)
+            M,b=(None,None) if compact_only else merged_down(D,p,st,j,.25)
             # Absorb affine calibrations into the frozen rank factors once.
             A=p["w1"][j]/st["h_scale"][j]
             a=p["a"][j]-st["h_mean"][j]@A
             C=p["w2"][j]*st["gap_scale"][j]
-            self.weights.append((M.float(),b.float(),A,a,C))
+            self.weights.append((M,b,A,a,C) if compact_only else (M.float(),b.float(),A,a,C))
         self.split=dataset()
 
     @torch.no_grad()

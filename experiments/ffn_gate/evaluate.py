@@ -88,5 +88,13 @@ def run():
     report.update(invocation_s=tick()-start,peak=torch.cuda.max_memory_allocated())
     write(SAVE/"evaluation.json",report)
 if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--causal-smoke",action="store_true")
+    args=parser.parse_args()
     with lock():
-        run()
+        if args.causal_smoke:
+            from .smoke4 import run_smoke
+            run_smoke()
+        else:
+            run()
