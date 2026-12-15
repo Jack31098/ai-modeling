@@ -1,0 +1,82 @@
+{
+  "layer": "backbone.main_network.main_network.main_network.layers.12.mlp",
+  "torch": "2.8.0+cpu",
+  "block": 4,
+  "rank": 256,
+  "calibration": {
+    "bytes": 24576,
+    "sha256": "e6062f7eb852fe333a28c8517987713e34632841ae5b1d7429b942a898bc41b0",
+    "blocks": 761
+  },
+  "test": {
+    "bytes": 3877,
+    "sha256": "94889344e25082c45bbf1cf07c6e816c9c67ae92d542e854d978de503af605a0",
+    "blocks": 100
+  },
+  "nested_prefixes": {
+    "128": {
+      "retained_input": 0.6283315057164596,
+      "nmse": 0.07985050504557169,
+      "diff_nmse": 0.45670413028553153,
+      "mean_nmse": 0.011907745164792212
+    },
+    "256": {
+      "retained_input": 0.672217645035282,
+      "nmse": 0.07073232538281807,
+      "diff_nmse": 0.40934972805846215,
+      "mean_nmse": 0.009683155454504136
+    },
+    "512": {
+      "retained_input": 0.7161322302452259,
+      "nmse": 0.06148507663036093,
+      "diff_nmse": 0.3588428265556253,
+      "mean_nmse": 0.007874589753806557
+    },
+    "761": {
+      "retained_input": 0.7282862873313483,
+      "nmse": 0.058994562914576894,
+      "diff_nmse": 0.3441284798287335,
+      "mean_nmse": 0.007587904905855509
+    }
+  },
+  "mean_only": {
+    "zero": {
+      "nmse": 0.20510608573992695,
+      "diff_nmse": 1.0,
+      "mean_nmse": 0.06179504034175661
+    },
+    "constant_gap": {
+      "nmse": 0.16855045122353174,
+      "diff_nmse": 1.0,
+      "mean_nmse": 0.018648808869570196
+    },
+    "predict_gap": {
+      "nmse": 0.16457536825397936,
+      "diff_nmse": 1.0,
+      "mean_nmse": 0.013957059769172947
+    },
+    "predict_c": {
+      "nmse": 0.19084654957769592,
+      "diff_nmse": 0.9632603487681596,
+      "mean_nmse": 0.05158843537906846
+    },
+    "coefficient_nmse": 1.0203881384508169
+  },
+  "teacher_only": {
+    "true_c": {
+      "nmse": 0.058994562914576894,
+      "diff_nmse": 0.3441284798287335,
+      "mean_nmse": 0.007587904905855509
+    },
+    "rotated_c": {
+      "nmse": 0.310021179881758,
+      "diff_nmse": 1.9875078635769878,
+      "mean_nmse": 0.007587905033552817
+    },
+    "true_mean": {
+      "nmse": 0.15275025256760294,
+      "diff_nmse": 1.0,
+      "mean_nmse": 0.0
+    }
+  }
+}
