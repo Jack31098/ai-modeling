@@ -1,0 +1,43 @@
+{
+ "run": "g35-s32-20261215",
+ "source": "https://dumps.wikimedia.org/enwiki/20261201/enwiki-20261201-pages-articles16.xml-p20460153p20570392.bz2",
+ "actual_url": "https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles16.xml-p20460153p20570392.bz2",
+ "published_sha1": "805674c4a5d8a537679661844b784ed3d2e0950b",
+ "sha256": "6d023c61e94451f483612fe5e5570b6716f99870e707027855c229830b95c360",
+ "bytes": 26418724,
+ "dump": "enwiki-20261201",
+ "version": "MediaWiki export 0.11",
+ "retrieved": "2026-12-15",
+ "attribution": "English Wikipedia contributors, by article revision https://en.wikipedia.org/w/index.php?oldid={rev}",
+ "license": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ (see article for exceptions, additional terms and GFDL eligibility)",
+ "license_source": "https://en.wikipedia.org/wiki/Wikipedia:Copyrights",
+ "modifications": "prose extraction, link and template removal, whitespace normalization, excerpt",
+ "article_pools": {
+  "train": 3300,
+  "val": 192,
+  "test": 174
+ },
+ "audit": {
+  "eligible": 3667,
+  "duplicates": 1,
+  "overlapping": 50
+ },
+ "gutenberg_sha256": "ec6664dd6f6553b390a48a683952482ac9b9169027b69a2da2ba9e9211cdb518",
+ "clean_sha256": "914431004a5f4bd548e6d98b5f6c4ff5da9c59274e47cf216f194f207204c3cb",
+ "clean_bytes": 3041280,
+ "rows": {
+  "train": 2560,
+  "val": 32,
+  "test": 48
+ },
+ "row_schema": [
+  "split",
+  "page_id",
+  "rev",
+  "clean_article_bytes",
+  "start_byte",
+  "excerpt_sha256"
+ ],
+ "seconds": 5.688000000001921,
+ "manifest_sha256": "e66d12b61ac424e3a6e83269b43505f893ebbf06840a13d2e37690367eadd067"
+}

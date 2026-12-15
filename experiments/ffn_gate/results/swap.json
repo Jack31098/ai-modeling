@@ -1,0 +1,148 @@
+{
+ "run": "g35-s32-20261215",
+ "fixed_teacher_vectors": 2284,
+ "layer": 1,
+ "swap": [
+  2,
+  3
+ ],
+ "threshold": 1e-10,
+ "metrics": {
+  "frozen_rank": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "mean32": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "signed32": {
+   "changed": 2284,
+   "max_abs": 3.683924792984647,
+   "rms": 0.6019368969760036
+  },
+  "W1_gate_gain": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "W1_gate_update": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "W1_order_gain": {
+   "changed": 2284,
+   "max_abs": 0.11271850238964229,
+   "rms": 0.01382912393971363
+  },
+  "W1_order_update": {
+   "changed": 2284,
+   "max_abs": 32.549232118656846,
+   "rms": 0.05240665086191629
+  },
+  "W2_gate_gain": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "W2_gate_update": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "W2_order_gain": {
+   "changed": 2284,
+   "max_abs": 0.12014658001800424,
+   "rms": 0.015332969705816343
+  },
+  "W2_order_update": {
+   "changed": 2284,
+   "max_abs": 33.034772617624526,
+   "rms": 0.05289281964581375
+  },
+  "W4_gate_gain": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "W4_gate_update": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "W4_order_gain": {
+   "changed": 2284,
+   "max_abs": 0.17959878795831097,
+   "rms": 0.016088393503071015
+  },
+  "W4_order_update": {
+   "changed": 2284,
+   "max_abs": 31.136969104349987,
+   "rms": 0.05154432751627866
+  },
+  "G1_gate_gain": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "G1_gate_update": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "G1_order_gain": {
+   "changed": 2284,
+   "max_abs": 0.07659278374816561,
+   "rms": 0.011867494326997593
+  },
+  "G1_order_update": {
+   "changed": 2284,
+   "max_abs": 18.26763620013037,
+   "rms": 0.03621817527856691
+  },
+  "M1_gate_gain": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "M1_gate_update": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "M1_order_gain": {
+   "changed": 2284,
+   "max_abs": 0.11132746868615503,
+   "rms": 0.013347925523831971
+  },
+  "M1_order_update": {
+   "changed": 2284,
+   "max_abs": 30.706621743340236,
+   "rms": 0.04967782327479784
+  },
+  "W4b_gate_gain": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "W4b_gate_update": {
+   "changed": 0,
+   "max_abs": 0.0,
+   "rms": 0.0
+  },
+  "W4b_order_gain": {
+   "changed": 2284,
+   "max_abs": 0.25573100142192096,
+   "rms": 0.017010351200166404
+  },
+  "W4b_order_update": {
+   "changed": 2284,
+   "max_abs": 17.65712799412495,
+   "rms": 0.039784325722232124
+  }
+ },
+ "seconds": 10.484000000000378
+}

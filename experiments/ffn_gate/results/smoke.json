@@ -1,0 +1,35 @@
+{
+ "run": "g35-s32-20261215",
+ "device": "AMD Radeon(TM) 8060S Graphics",
+ "torch": "2.9.1+rocm7.2.1",
+ "B_sha": "68596aed758d52693bb34b4e1551ed0e0b819fbce709b7093ba4fd64a8654459",
+ "stats_sha": "a9e172a58e084a74399f029d6b106b8db3bd361af6e46f84a3371e1a7a64378a",
+ "setup": 12.234000000000378,
+ "batches": [
+  {
+   "n": 2,
+   "teacher": 3.375,
+   "vjp": 1.1869999999980791,
+   "other_two": 0.8440000000009604,
+   "peak": 8028015104,
+   "zero_error": 0.0,
+   "leaf_error": 0.0,
+   "grad_norm": 0.7645577192306519,
+   "kl": 0.10718943178653717,
+   "groups": 85,
+   "suffix_change_max_abs": 7.62939453125e-06
+  },
+  {
+   "n": 8,
+   "teacher": 2.985000000000582,
+   "vjp": 4.28099999999904,
+   "other_two": 3.3440000000009604,
+   "peak": 19174879744,
+   "zero_error": 0.0,
+   "leaf_error": 0.0,
+   "grad_norm": 1.5268656015396118,
+   "kl": 0.13000085949897766,
+   "groups": 329
+  }
+ ]
+}
