@@ -1,0 +1,30 @@
+# Qwen3 English one-boundary smoke
+
+[Method and results](../../discussions/2026-12-15-Qwen3-English-one-boundary.md) · [Structural trace](results/qwen3-english-b14-20261215-structure-only.json)
+
+The recorded result is a **structural test using seeded random initialization**, with the exact Qwen3-0.6B-Base dimensions and native tokenizer. No trained model metrics were obtained. The trained entry point refuses to load a different checkpoint. Neither entry point downloads anything, trains parameters, or uses a previous model's learned head.
+
+## Inputs and provenance
+
+- [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base/tree/da87bfb608c14b7cf20ba1ce41287e8de496c0cd), Apache-2.0. The [config](https://huggingface.co/Qwen/Qwen3-0.6B-Base/blob/da87bfb608c14b7cf20ba1ce41287e8de496c0cd/config.json) parameters are explicit in assets.py. The single [weight file](https://huggingface.co/Qwen/Qwen3-0.6B-Base/blob/da87bfb608c14b7cf20ba1ce41287e8de496c0cd/model.safetensors) is 1,192,135,096 bytes. Its required SHA-256 is `cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba`.
+- The default asset directory is `models/Qwen3-0.6B-Base/da87bfb608c14b7cf20ba1ce41287e8de496c0cd`. Its parent and the exact Hugging Face snapshot directory are also recognized. File size and SHA-256 are checked before model loading. The tokenizer JSON and tokenizer configuration must match their pinned Git blob IDs. [Revision-specific file manifest used for the two Git IDs](https://huggingface.co/flymy-ai/decision-fast-preview/blob/main/base-model.json). The tested local copies under `models/cola2/hf-db876b905cf7` matched both. Only the two verified tokenizer files are loaded. No chat template is applied.
+- Transformers 4.57.6, tokenizers 0.22.2, safetensors 0.8.0, PyTorch 2.9.1+rocm7.2.1, Python 3.12.14. The local dependency directory is `models/cola2/deps`. The existing DLL preload helper is used on Windows. Both paths execute the native Transformers Qwen3 decoder in eager FP32.
+- Keep the cached English bytes, old article manifest and [four-window source hashes](../ffn_gate/results/causal4-m1-20261215.json) from the [prior experiment](../ffn_gate/README.md). Only its corpus, metadata and GPU lock are reused. The first 192 native IDs of each window are the prefix. The next 16 are the fixed targets. The lower and upper caches consume the first 15 target IDs during teacher forcing.
+
+## Entry points
+
+Run in the checkout. The first command requires the official trained weights. The second explicitly requests a structural test. The tests read the recorded structural trace. A completed report is verified and reused. To reproduce from scratch use a separate checkout without the corresponding output JSON.
+
+```powershell
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.smoke
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.smoke --structure-only
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m unittest experiments.qwen_fold.test_fold
+```
+
+The trained path first checks split versus native forward logits and per-layer K/V, then scores each of six interventions against the no-fold teacher. It records KL and NLL in nats per native token, first-step KL and post-first metrics. The post-prefill KV-only diagnostic inherits the dense first logit. It is therefore excluded from the first-token contrastive test. That test contains 12 English pairs, three per task. A pair qualifies only if both dense teacher margins are positive. Targets compare the first differing token of two names or the first digit of two numbers. Semantic results are omitted entirely from structural output.
+
+## Interpreting recorded positions
+
+Each row records the inclusive first ID index, last native ID index used as the rotary anchor, earliest observed decision index and rule type. Indices start at zero. Unclosed tokens are represented by individual tail rows available on arrival. The last query is always protected, so a multi-token group ending at the current query cannot be physically merged until a later query. The fixed baseline uses the row budget learned at the prefix seam, so its plan is released only at that seam. It divides closed history evenly, with adjacent widths differing by at most one, and retains the identical tail.
+
+Only the last query at the accepted prefix and subsequent native suffix queries produce predictions. Earlier prompt logits are never recomputed as predictions. Lower layers operate in the original timeline. The upper physical causal mask and original rotary positions are separate. The snapshot is fixed during the short continuation. This is not an online rolling compactor or a speed benchmark.

@@ -4,6 +4,7 @@
 
 ## 当前状态
 
+- 2026-12-15 [Qwen3 English one-boundary smoke](2026-12-15-Qwen3-English-one-boundary.md). Structural test only. Official trained weights unavailable. Native tokenizer, random full 28-layer Qwen3, one insertion before layer 14. Upper KV fell 9.64%, all-layer KV 4.82%. No trained KL, NLL or order scores.
 - 2026-12-15 [四合一解码时序与缓存归因](2026-12-15-四合一解码时序与缓存归因.md)。同四段冻结推理。单纯延迟可见读出 KL 0.00605，延后聚合读出但保留稠密 KV 为 0.00874，单独再合并 KV 升至 0.43776。实际早折叠为 0.40265。提示检查缓存合并和读取，不能将早折叠的全部代价归给平均。
 - 2026-12-15 [内层四合一因果冒烟](2026-12-15-内层四合一因果冒烟.md)。已实测投影前压缩与真实两段 KV 读取。四段 649 行降至 166 行，计入常规外层状态后交界张量合计下降 51.1%。无补偿、B ×0.25、M1 均值门后续 KL 分别为 0.4026、0.3196、0.3734。写坏丢弃状态不影响重算，清空外层递推态会改变结果。未测增量生成加速。
 - 2026-12-15 [B 独立门与有序摘要验证](2026-12-15-B独立门与有序摘要验证.md)。完成 Gutenberg、Wiki、混合数据与 1×/2×/4× 曲线。W4 均值门将冻结 B 的两域后续 KL 从 0.13085/0.13750 降至 0.10125/0.06462。有序门能响应固定交换，原文 64 题打乱摘要后 W4 决策无变化。71,850 组延长训练退步。实测细残差与 KV 旁路仍在，仅为 FFN 共享代理实验。
@@ -48,6 +49,7 @@
 
 ## 记录
 
+- [2026-12-15 Qwen3 English one-boundary smoke](2026-12-15-Qwen3-English-one-boundary.md) — native token closure, hidden versus late KV pooling, recorded cache sizes and checkpoint limitation.
 - [2026-12-15：四合一解码时序与缓存归因](2026-12-15-四合一解码时序与缓存归因.md) — 配对区分延迟、闭合读出聚合和接续缓存合并。
 - [2026-12-15：内层四合一因果冒烟](2026-12-15-内层四合一因果冒烟.md) — 物理 KV 缩短、外层保留与严格重置、交界干预及冻结补偿迁移。
 - [2026-12-15：B 独立门与有序摘要验证](2026-12-15-B独立门与有序摘要验证.md) — 语料规模和域对照、双门、原文成对顺序、旁路与代价。
