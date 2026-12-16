@@ -4,6 +4,7 @@
 
 ## 当前状态
 
+- 2026-12-15 [Qwen3 B14 rank-8 corpus pilot](2026-12-15-Qwen3-B14-rank8-corpus-pilot.md). Four local 32-update fits finished. Across 24 new windows, KL / NLL went from 0.17266 / 2.95525 for rule mean to 0.07188 / 2.86030 for additive CE + KL. Three windows dominated the improvement. Equal-budget uniform mean stayed ahead at 0.01665 / 2.82375. Gate missed its validation criterion. Mina continuation partially recovered, first ID worsened.
 - 2026-12-15 [Qwen3 fusion and compensation screen](2026-12-15-Qwen3-fusion-and-compensation-screen.md). Frozen B14, 24 English windows, 384 targets. Equal-budget uniform / rule / positive signed mean KL 0.05654 / 0.16882 / 0.14523. All folded arms retained 9/11 qualified pairs with different errors. Equal-cost G8 name protection restored the second subword, placebo did not. One gated closure candidate proposed, no training.
 - 2026-12-15 [Qwen3 English one-boundary smoke](2026-12-15-Qwen3-English-one-boundary.md). Verified Qwen3-0.6B-Base on 8060S, native parity exact, fold before layer 14. Upper KV fell 9.64%, all-layer KV 4.82%. Over 64 targets, equal-budget uniform mean gave KL 0.0135 and rule mean 0.0739. Rule mean preserved 5/6 teacher-qualified pairs, uniform mean 4/6. Small sample, no generation benchmark.
 - 2026-12-15 [四合一解码时序与缓存归因](2026-12-15-四合一解码时序与缓存归因.md)。同四段冻结推理。单纯延迟可见读出 KL 0.00605，延后聚合读出但保留稠密 KV 为 0.00874，单独再合并 KV 升至 0.43776。实际早折叠为 0.40265。提示检查缓存合并和读取，不能将早折叠的全部代价归给平均。
@@ -50,6 +51,7 @@
 
 ## 记录
 
+- [2026-12-15 Qwen3 B14 rank-8 corpus pilot](2026-12-15-Qwen3-B14-rank8-corpus-pilot.md) — matched additive and gated closure training, forward KL, validation curves, held-out omissions, contrastive pairs and physical cache checks.
 - [2026-12-15 Qwen3 fusion and compensation screen](2026-12-15-Qwen3-fusion-and-compensation-screen.md) — same-budget Mina placebo, signed merge controls, leave-one-window-out metrics, stage-specific proposals and bounded protocol.
 - [2026-12-15 Qwen3 English one-boundary smoke](2026-12-15-Qwen3-English-one-boundary.md) — native token closure, hidden versus late KV pooling, physical KV bytes, paired suffix scores and counterfactuals on the frozen Base checkpoint.
 - [2026-12-15：四合一解码时序与缓存归因](2026-12-15-四合一解码时序与缓存归因.md) — 配对区分延迟、闭合读出聚合和接续缓存合并。

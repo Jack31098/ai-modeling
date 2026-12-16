@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460">
+<title>Fixed validation set, 16 English windows. Lower is better.</title>
+<rect width="1080" height="460" fill="#fafbfc"/>
+<g fill="#142c42" font-family="Segoe UI, sans-serif" font-size="16">
+<text x="46" y="42" font-size="25" font-weight="bold">Qwen3 B14  /  Rank-8 validation curves</text>
+<text x="46" y="73" >Change from rule mean in millinats per target   ·   16 fixed windows   ·   Lower is better</text>
+<path d="M55 108h44" stroke="#135b9d" stroke-width="3" stroke-dasharray="none"/>
+<text x="109" y="114" >Additive CE</text>
+<path d="M300 108h44" stroke="#b44a12" stroke-width="3" stroke-dasharray="none"/>
+<text x="354" y="114" >Gated CE</text>
+<path d="M545 108h44" stroke="#135b9d" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="599" y="114" >Additive CE + KL</text>
+<path d="M790 108h44" stroke="#b44a12" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="844" y="114" >Gated CE + KL</text>
+<text x="87" y="159" font-weight="bold" font-size="19">Teacher KL</text>
+<path d="M87 185h420" stroke="#ced6df"/>
+<text x="73" y="190" text-anchor="end">0.0</text>
+<path d="M87 225h420" stroke="#ced6df"/>
+<text x="73" y="230" text-anchor="end">-0.5</text>
+<path d="M87 265h420" stroke="#ced6df"/>
+<text x="73" y="270" text-anchor="end">-1.0</text>
+<path d="M87 305h420" stroke="#ced6df"/>
+<text x="73" y="310" text-anchor="end">-1.5</text>
+<path d="M87 345h420" stroke="#ced6df"/>
+<text x="73" y="350" text-anchor="end">-2.0</text>
+<path d="M87 385h420" stroke="#ced6df"/>
+<text x="73" y="390" text-anchor="end">-2.5</text>
+<text x="87" y="410" text-anchor="middle">0</text>
+<text x="192" y="410" text-anchor="middle">8</text>
+<text x="297" y="410" text-anchor="middle">16</text>
+<text x="402" y="410" text-anchor="middle">24</text>
+<text x="507" y="410" text-anchor="middle">32</text>
+<text x="297" y="439" text-anchor="middle">Optimizer update</text>
+<polyline points="87,185.00 192,219.12 297,295.03 402,307.64 507,325.31" stroke="#135b9d" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<circle cx="87" cy="185.00" r="4" stroke="#135b9d" stroke-width="2" fill="#135b9d"/>
+<circle cx="192" cy="219.12" r="4" stroke="#135b9d" stroke-width="2" fill="#135b9d"/>
+<circle cx="297" cy="295.03" r="4" stroke="#135b9d" stroke-width="2" fill="#135b9d"/>
+<circle cx="402" cy="307.64" r="4" stroke="#135b9d" stroke-width="2" fill="#135b9d"/>
+<circle cx="507" cy="325.31" r="4" stroke="#135b9d" stroke-width="2" fill="#135b9d"/>
+<polyline points="87,185.00 192,198.99 297,247.69 402,292.59 507,272.76" stroke="#b44a12" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<circle cx="87" cy="185.00" r="4" stroke="#b44a12" stroke-width="2" fill="#b44a12"/>
+<circle cx="192" cy="198.99" r="4" stroke="#b44a12" stroke-width="2" fill="#b44a12"/>
+<circle cx="297" cy="247.69" r="4" stroke="#b44a12" stroke-width="2" fill="#b44a12"/>
+<circle cx="402" cy="292.59" r="4" stroke="#b44a12" stroke-width="2" fill="#b44a12"/>
+<circle cx="507" cy="272.76" r="4" stroke="#b44a12" stroke-width="2" fill="#b44a12"/>
+<polyline points="87,185.00 192,213.71 297,262.92 402,203.54 507,257.55" stroke="#135b9d" stroke-width="3" stroke-dasharray="8 5" fill="none"/>
+<circle cx="87" cy="185.00" r="4" stroke="#135b9d" stroke-width="2" fill="white"/>
+<circle cx="192" cy="213.71" r="4" stroke="#135b9d" stroke-width="2" fill="white"/>
+<circle cx="297" cy="262.92" r="4" stroke="#135b9d" stroke-width="2" fill="white"/>
+<circle cx="402" cy="203.54" r="4" stroke="#135b9d" stroke-width="2" fill="white"/>
+<circle cx="507" cy="257.55" r="4" stroke="#135b9d" stroke-width="2" fill="white"/>
+<polyline points="87,185.00 192,199.51 297,244.19 402,271.01 507,236.80" stroke="#b44a12" stroke-width="3" stroke-dasharray="8 5" fill="none"/>
+<circle cx="87" cy="185.00" r="4" stroke="#b44a12" stroke-width="2" fill="white"/>
+<circle cx="192" cy="199.51" r="4" stroke="#b44a12" stroke-width="2" fill="white"/>
+<circle cx="297" cy="244.19" r="4" stroke="#b44a12" stroke-width="2" fill="white"/>
+<circle cx="402" cy="271.01" r="4" stroke="#b44a12" stroke-width="2" fill="white"/>
+<circle cx="507" cy="236.80" r="4" stroke="#b44a12" stroke-width="2" fill="white"/>
+<text x="601" y="159" font-weight="bold" font-size="19">True-token NLL</text>
+<path d="M601 185h420" stroke="#ced6df"/>
+<text x="587" y="190" text-anchor="end">0.0</text>
+<path d="M601 225h420" stroke="#ced6df"/>
+<text x="587" y="230" text-anchor="end">-0.5</text>
+<path d="M601 265h420" stroke="#ced6df"/>
+<text x="587" y="270" text-anchor="end">-1.0</text>
+<path d="M601 305h420" stroke="#ced6df"/>
+<text x="587" y="310" text-anchor="end">-1.5</text>
+<path d="M601 345h420" stroke="#ced6df"/>
+<text x="587" y="350" text-anchor="end">-2.0</text>
+<path d="M601 385h420" stroke="#ced6df"/>
+<text x="587" y="390" text-anchor="end">-2.5</text>
+<text x="601" y="410" text-anchor="middle">0</text>
+<text x="706" y="410" text-anchor="middle">8</text>
+<text x="811" y="410" text-anchor="middle">16</text>
+<text x="916" y="410" text-anchor="middle">24</text>
+<text x="1021" y="410" text-anchor="middle">32</text>
+<text x="811" y="439" text-anchor="middle">Optimizer update</text>
+<polyline points="601,185.00 706,234.81 811,330.30 916,317.01 1021,333.31" stroke="#135b9d" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<circle cx="601" cy="185.00" r="4" stroke="#135b9d" stroke-width="2" fill="#135b9d"/>
+<circle cx="706" cy="234.81" r="4" stroke="#135b9d" stroke-width="2" fill="#135b9d"/>
+<circle cx="811" cy="330.30" r="4" stroke="#135b9d" stroke-width="2" fill="#135b9d"/>
+<circle cx="916" cy="317.01" r="4" stroke="#135b9d" stroke-width="2" fill="#135b9d"/>
+<circle cx="1021" cy="333.31" r="4" stroke="#135b9d" stroke-width="2" fill="#135b9d"/>
+<polyline points="601,185.00 706,205.75 811,276.51 916,340.76 1021,354.44" stroke="#b44a12" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<circle cx="601" cy="185.00" r="4" stroke="#b44a12" stroke-width="2" fill="#b44a12"/>
+<circle cx="706" cy="205.75" r="4" stroke="#b44a12" stroke-width="2" fill="#b44a12"/>
+<circle cx="811" cy="276.51" r="4" stroke="#b44a12" stroke-width="2" fill="#b44a12"/>
+<circle cx="916" cy="340.76" r="4" stroke="#b44a12" stroke-width="2" fill="#b44a12"/>
+<circle cx="1021" cy="354.44" r="4" stroke="#b44a12" stroke-width="2" fill="#b44a12"/>
+<polyline points="601,185.00 706,228.70 811,276.97 916,251.18 1021,288.18" stroke="#135b9d" stroke-width="3" stroke-dasharray="8 5" fill="none"/>
+<circle cx="601" cy="185.00" r="4" stroke="#135b9d" stroke-width="2" fill="white"/>
+<circle cx="706" cy="228.70" r="4" stroke="#135b9d" stroke-width="2" fill="white"/>
+<circle cx="811" cy="276.97" r="4" stroke="#135b9d" stroke-width="2" fill="white"/>
+<circle cx="916" cy="251.18" r="4" stroke="#135b9d" stroke-width="2" fill="white"/>
+<circle cx="1021" cy="288.18" r="4" stroke="#135b9d" stroke-width="2" fill="white"/>
+<polyline points="601,185.00 706,208.18 811,269.86 916,308.86 1021,307.98" stroke="#b44a12" stroke-width="3" stroke-dasharray="8 5" fill="none"/>
+<circle cx="601" cy="185.00" r="4" stroke="#b44a12" stroke-width="2" fill="white"/>
+<circle cx="706" cy="208.18" r="4" stroke="#b44a12" stroke-width="2" fill="white"/>
+<circle cx="811" cy="269.86" r="4" stroke="#b44a12" stroke-width="2" fill="white"/>
+<circle cx="916" cy="308.86" r="4" stroke="#b44a12" stroke-width="2" fill="white"/>
+<circle cx="1021" cy="307.98" r="4" stroke="#b44a12" stroke-width="2" fill="white"/>
+</g>
+</svg>

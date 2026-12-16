@@ -36,6 +36,20 @@ The follow-up keeps the original trained trace for parity on the overlapping win
 
 The screen uses 24 fixed windows and 28 contrastive pairs. The report stores every rule and budget plan, G8 transfers, per-target scores, projection rows, KV inventories, synchronized timings, paired omissions and contrastive margins. Each value in `analysis.loo` uses the remaining 23 windows after excluding the keyed window. Metric order is KL then NLL. In `analysis.mina` each metric lists the two name targets followed by the other 14 as separate means. No raw corpus excerpts or weights are part of the trace. Tests reconstruct all control plans and contrastive IDs offline.
 
+## Bounded merge-only training
+
+[Protocol and results](../../discussions/2026-12-15-Qwen3-B14-rank8-corpus-pilot.md) · [Trace](results/qwen3-b14-r8-fit-20261215.json) · [Paired summary](results/qwen3-b14-r8-fit-20261215-summary.json)
+
+The entry point uses the local Base snapshot, English caches, ROCm environment and GPU lock above. The first command verifies and reuses a completed report before model loading. With no report, it resumes the matching local progress file or fits four adapters in lockstep. A clean reproduction needs a separate checkout with the original assets and no prior fit report or progress file. Avoid concurrent GPU work.
+
+```powershell
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.smoke --fit-r8
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.fit_report
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m unittest -v experiments.qwen_fold.test_fold experiments.qwen_fold.test_screen experiments.qwen_fold.test_fit
+```
+
+The report builder and audit tests perform no Base inference or training. Each paired entry uses the first arm minus the second, with arrays ordered KL then NLL. For each omitted window, the mean difference on the remaining windows is in `loo`. The saved model directory `models/qwen3-b14-r8-fit-20261215` is local and excluded from Git. It holds four final adapter safetensors files and the resumable optimizer state. The trace includes their adapter hashes, data and probe fingerprints, every update and all fixed validation checkpoints. No model weights or corpus excerpts are checked in.
+
 ## Interpreting recorded positions
 
 Each row records the inclusive first ID index, last native ID index used as the rotary anchor, earliest observed decision index and rule type. Indices start at zero. Unclosed tokens are represented by individual tail rows available on arrival. The last query is always protected, so a multi-token group ending at the current query cannot be physically merged until a later query. The fixed baseline uses the row budget learned at the prefix seam, so its plan is released only at that seam. It divides closed history evenly, with adjacent widths differing by at most one, and retains the identical tail.

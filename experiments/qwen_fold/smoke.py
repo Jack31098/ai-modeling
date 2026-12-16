@@ -249,10 +249,14 @@ if __name__=="__main__":
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--structure-only",action="store_true",help="random initialization, no trained-model scores")
     mode.add_argument("--screen",action="store_true",help="frozen B14 paired operator and entity controls")
+    mode.add_argument("--fit-r8",action="store_true",help="bounded four-arm B14 merge-only pilot")
     args=parser.parse_args()
     with lock():
         try:
-            if args.screen:
+            if args.fit_r8:
+                from .fit import run_fit
+                run_fit()
+            elif args.screen:
                 from .screen import run_screen
                 run_screen()
             else:
