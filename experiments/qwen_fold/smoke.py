@@ -250,10 +250,14 @@ if __name__=="__main__":
     mode.add_argument("--structure-only",action="store_true",help="random initialization, no trained-model scores")
     mode.add_argument("--screen",action="store_true",help="frozen B14 paired operator and entity controls")
     mode.add_argument("--fit-r8",action="store_true",help="bounded four-arm B14 merge-only pilot")
+    mode.add_argument("--scale-ce",type=int,choices=(120616,120617),help="paired B14 CE-only run")
     args=parser.parse_args()
     with lock():
         try:
-            if args.fit_r8:
+            if args.scale_ce:
+                from .scale import execute
+                execute(args.scale_ce)
+            elif args.fit_r8:
                 from .fit import run_fit
                 run_fit()
             elif args.screen:

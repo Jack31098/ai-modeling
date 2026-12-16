@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 540" width="1140" height="540">
+<title>B14 validation. Paired gated minus additive losses at measured checkpoints</title>
+<rect width="1140" height="540" fill="#fbfcff"/>
+<g fill="#152e42" font-size="15" font-family="Segoe UI, sans-serif">
+<text x="36" y="44" font-size="27" font-weight="bold">B14   /   Did the validation curves cross?</text>
+<text x="36" y="77" >Gated minus additive loss, millinats per target. Negative values favor the gate.</text>
+<path d="M756.0 54.0 L783.0 54.0" stroke="#145f8e" stroke-width="4"/>
+<text x="791" y="59" >Seed 120616</text>
+<path d="M930.0 54.0 L957.0 54.0" stroke="#bd5424" stroke-width="4"/>
+<text x="965" y="59" >Seed 120617</text>
+<text x="90" y="125" font-size="19" font-weight="bold">True-token NLL</text>
+<path d="M90.0 420.0 L512.0 420.0" stroke="#d9e1ea" stroke-width="1"/>
+<text x="77" y="425.0" text-anchor="end">-45</text>
+<path d="M90.0 354.0 L512.0 354.0" stroke="#d9e1ea" stroke-width="1"/>
+<text x="77" y="359.0" text-anchor="end">-22.5</text>
+<path d="M90.0 288.0 L512.0 288.0" stroke="#879fb4" stroke-width="1.5"/>
+<text x="77" y="293.0" text-anchor="end">0</text>
+<path d="M90.0 222.0 L512.0 222.0" stroke="#d9e1ea" stroke-width="1"/>
+<text x="77" y="227.0" text-anchor="end">22.5</text>
+<path d="M90.0 156.0 L512.0 156.0" stroke="#d9e1ea" stroke-width="1"/>
+<text x="77" y="161.0" text-anchor="end">45</text>
+<text x="90.0" y="448" text-anchor="middle">0</text>
+<text x="141.5" y="448" text-anchor="middle">128</text>
+<text x="296.0" y="448" text-anchor="middle">512</text>
+<text x="502.0" y="448" text-anchor="middle">1024</text>
+<text x="301" y="478" text-anchor="middle">Optimizer updates</text>
+<path d="M90.0 288.0 L141.5 274.8" stroke="#145f8e" stroke-width="2"/>
+<path d="M136.5 290.0 L136.5 257.9" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M132.5 290.0 L140.5 290.0" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M132.5 257.9 L140.5 257.9" stroke="#145f8e" stroke-width="1.5"/>
+<circle cx="141.5" cy="274.8" r="4.6" fill="#145f8e"/>
+<path d="M141.5 274.8 L296.0 283.7" stroke="#145f8e" stroke-width="2"/>
+<path d="M291.0 307.2 L291.0 255.4" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M287.0 307.2 L295.0 307.2" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M287.0 255.4 L295.0 255.4" stroke="#145f8e" stroke-width="1.5"/>
+<circle cx="296.0" cy="283.7" r="4.6" fill="#145f8e"/>
+<path d="M296.0 283.7 L502.0 290.2" stroke="#145f8e" stroke-width="2"/>
+<path d="M497.0 354.3 L497.0 240.6" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M493.0 354.3 L501.0 354.3" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M493.0 240.6 L501.0 240.6" stroke="#145f8e" stroke-width="1.5"/>
+<circle cx="502.0" cy="290.2" r="4.6" fill="#145f8e"/>
+<path d="M90.0 288.0 L141.5 278.7" stroke="#bd5424" stroke-width="2"/>
+<path d="M146.5 290.8 L146.5 264.5" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M142.5 290.8 L150.5 290.8" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M142.5 264.5 L150.5 264.5" stroke="#bd5424" stroke-width="1.5"/>
+<circle cx="141.5" cy="278.7" r="4.6" fill="#bd5424"/>
+<path d="M141.5 278.7 L296.0 287.0" stroke="#bd5424" stroke-width="2"/>
+<path d="M301.0 310.7 L301.0 260.8" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M297.0 310.7 L305.0 310.7" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M297.0 260.8 L305.0 260.8" stroke="#bd5424" stroke-width="1.5"/>
+<circle cx="296.0" cy="287.0" r="4.6" fill="#bd5424"/>
+<path d="M296.0 287.0 L502.0 326.4" stroke="#bd5424" stroke-width="2"/>
+<path d="M507.0 409.6 L507.0 273.8" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M503.0 409.6 L511.0 409.6" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M503.0 273.8 L511.0 273.8" stroke="#bd5424" stroke-width="1.5"/>
+<circle cx="502.0" cy="326.4" r="4.6" fill="#bd5424"/>
+<circle cx="90" cy="288" r="4" fill="#334555"/>
+<text x="642" y="125" font-size="19" font-weight="bold">Forward teacher KL</text>
+<path d="M642.0 420.0 L1064.0 420.0" stroke="#d9e1ea" stroke-width="1"/>
+<text x="629" y="425.0" text-anchor="end">-40</text>
+<path d="M642.0 354.0 L1064.0 354.0" stroke="#d9e1ea" stroke-width="1"/>
+<text x="629" y="359.0" text-anchor="end">-20</text>
+<path d="M642.0 288.0 L1064.0 288.0" stroke="#879fb4" stroke-width="1.5"/>
+<text x="629" y="293.0" text-anchor="end">0</text>
+<path d="M642.0 222.0 L1064.0 222.0" stroke="#d9e1ea" stroke-width="1"/>
+<text x="629" y="227.0" text-anchor="end">20</text>
+<path d="M642.0 156.0 L1064.0 156.0" stroke="#d9e1ea" stroke-width="1"/>
+<text x="629" y="161.0" text-anchor="end">40</text>
+<text x="642.0" y="448" text-anchor="middle">0</text>
+<text x="693.5" y="448" text-anchor="middle">128</text>
+<text x="848.0" y="448" text-anchor="middle">512</text>
+<text x="1054.0" y="448" text-anchor="middle">1024</text>
+<text x="853" y="478" text-anchor="middle">Optimizer updates</text>
+<path d="M642.0 288.0 L693.5 283.8" stroke="#145f8e" stroke-width="2"/>
+<path d="M688.5 296.9 L688.5 270.0" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M684.5 296.9 L692.5 296.9" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M684.5 270.0 L692.5 270.0" stroke="#145f8e" stroke-width="1.5"/>
+<circle cx="693.5" cy="283.8" r="4.6" fill="#145f8e"/>
+<path d="M693.5 283.8 L848.0 299.1" stroke="#145f8e" stroke-width="2"/>
+<path d="M843.0 324.8 L843.0 266.5" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M839.0 324.8 L847.0 324.8" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M839.0 266.5 L847.0 266.5" stroke="#145f8e" stroke-width="1.5"/>
+<circle cx="848.0" cy="299.1" r="4.6" fill="#145f8e"/>
+<path d="M848.0 299.1 L1054.0 296.1" stroke="#145f8e" stroke-width="2"/>
+<path d="M1049.0 362.8 L1049.0 245.3" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M1045.0 362.8 L1053.0 362.8" stroke="#145f8e" stroke-width="1.5"/>
+<path d="M1045.0 245.3 L1053.0 245.3" stroke="#145f8e" stroke-width="1.5"/>
+<circle cx="1054.0" cy="296.1" r="4.6" fill="#145f8e"/>
+<path d="M642.0 288.0 L693.5 290.0" stroke="#bd5424" stroke-width="2"/>
+<path d="M698.5 303.1 L698.5 276.0" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M694.5 303.1 L702.5 303.1" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M694.5 276.0 L702.5 276.0" stroke="#bd5424" stroke-width="1.5"/>
+<circle cx="693.5" cy="290.0" r="4.6" fill="#bd5424"/>
+<path d="M693.5 290.0 L848.0 316.3" stroke="#bd5424" stroke-width="2"/>
+<path d="M853.0 341.7 L853.0 288.9" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M849.0 341.7 L857.0 341.7" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M849.0 288.9 L857.0 288.9" stroke="#bd5424" stroke-width="1.5"/>
+<circle cx="848.0" cy="316.3" r="4.6" fill="#bd5424"/>
+<path d="M848.0 316.3 L1054.0 318.5" stroke="#bd5424" stroke-width="2"/>
+<path d="M1059.0 411.3 L1059.0 262.7" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M1055.0 411.3 L1063.0 411.3" stroke="#bd5424" stroke-width="1.5"/>
+<path d="M1055.0 262.7 L1063.0 262.7" stroke="#bd5424" stroke-width="1.5"/>
+<circle cx="1054.0" cy="318.5" r="4.6" fill="#bd5424"/>
+<circle cx="642" cy="288" r="4" fill="#334555"/>
+<text x="36" y="520" >48 validation windows from 36 documents. Whiskers show 95% paired document-bootstrap intervals, offset for visibility.</text>
+</g>
+</svg>

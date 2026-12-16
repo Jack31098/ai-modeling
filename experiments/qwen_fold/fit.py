@@ -213,7 +213,7 @@ def check_path(net,tok,item,models):
     meta,seq=item
     cont=gpu(seq[P:-1])
     result={}
-    for k in FITS:
+    for k in models:
         base,plans=prepared(net,tok,seq[:P])
         pref=make_prefix(net,base,plans,k,models)
         n=pref.rows

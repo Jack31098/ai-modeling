@@ -4,6 +4,7 @@
 
 ## 当前状态
 
+- 2026-12-15 [Qwen3 B14 paired CE to 1,024 steps](2026-12-15-Qwen3-B14-1024-paired-CE.md). Two seeds, 4,096 distinct train windows per fit and 256 test windows across 238 documents. Both validation NLL curves crossed. Test gated minus additive NLL +0.00333 with paired 95% interval [−0.00172, +0.00850]. Both improved on rule mean. Uniform mean retained lower KL and fewer severe errors. No architectural winner.
 - 2026-12-15 [Qwen3 B14 rank-8 corpus pilot](2026-12-15-Qwen3-B14-rank8-corpus-pilot.md). Four local 32-update fits finished. Across 24 new windows, KL / NLL went from 0.17266 / 2.95525 for rule mean to 0.07188 / 2.86030 for additive CE + KL. Three windows dominated the improvement. Equal-budget uniform mean stayed ahead at 0.01665 / 2.82375. Gate missed its validation criterion. Mina continuation partially recovered, first ID worsened.
 - 2026-12-15 [Qwen3 fusion and compensation screen](2026-12-15-Qwen3-fusion-and-compensation-screen.md). Frozen B14, 24 English windows, 384 targets. Equal-budget uniform / rule / positive signed mean KL 0.05654 / 0.16882 / 0.14523. All folded arms retained 9/11 qualified pairs with different errors. Equal-cost G8 name protection restored the second subword, placebo did not. One gated closure candidate proposed, no training.
 - 2026-12-15 [Qwen3 English one-boundary smoke](2026-12-15-Qwen3-English-one-boundary.md). Verified Qwen3-0.6B-Base on 8060S, native parity exact, fold before layer 14. Upper KV fell 9.64%, all-layer KV 4.82%. Over 64 targets, equal-budget uniform mean gave KL 0.0135 and rule mean 0.0739. Rule mean preserved 5/6 teacher-qualified pairs, uniform mean 4/6. Small sample, no generation benchmark.
@@ -51,6 +52,7 @@
 
 ## 记录
 
+- [2026-12-15 Qwen3 B14 paired CE to 1,024 steps](2026-12-15-Qwen3-B14-1024-paired-CE.md) — locked English split, checkpoint crossings, paired document resampling, tail losses, contrastive probes and state verification.
 - [2026-12-15 Qwen3 B14 rank-8 corpus pilot](2026-12-15-Qwen3-B14-rank8-corpus-pilot.md) — matched additive and gated closure training, forward KL, validation curves, held-out omissions, contrastive pairs and physical cache checks.
 - [2026-12-15 Qwen3 fusion and compensation screen](2026-12-15-Qwen3-fusion-and-compensation-screen.md) — same-budget Mina placebo, signed merge controls, leave-one-window-out metrics, stage-specific proposals and bounded protocol.
 - [2026-12-15 Qwen3 English one-boundary smoke](2026-12-15-Qwen3-English-one-boundary.md) — native token closure, hidden versus late KV pooling, physical KV bytes, paired suffix scores and counterfactuals on the frozen Base checkpoint.

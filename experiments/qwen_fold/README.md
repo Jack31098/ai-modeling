@@ -50,6 +50,25 @@ The entry point uses the local Base snapshot, English caches, ROCm environment a
 
 The report builder and audit tests perform no Base inference or training. Each paired entry uses the first arm minus the second, with arrays ordered KL then NLL. For each omitted window, the mean difference on the remaining windows is in `loo`. The saved model directory `models/qwen3-b14-r8-fit-20261215` is local and excluded from Git. It holds four final adapter safetensors files and the resumable optimizer state. The trace includes their adapter hashes, data and probe fingerprints, every update and all fixed validation checkpoints. No model weights or corpus excerpts are checked in.
 
+## Paired CE training to 1,024 steps
+
+[Scaling report](../../discussions/2026-12-15-Qwen3-B14-1024-paired-CE.md) · [Locked design](results/qwen3-b14-ce1024-20261215/design.json) · [Summary](results/qwen3-b14-ce1024-20261215/summary.json)
+
+The two arms start fresh for each seed. They use exactly the same rule spans, full-ID minibatches, normalized features, parameter count, CE objective and schedule. A second seed requires a completed first pair. Each command below is local. The paired entry point takes the shared GPU lock, reuses completed traces and resumes partial progress. All scripts read existing assets only. Run the following from the project root.
+
+```powershell
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.scale_data
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.smoke --scale-ce 120616
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.smoke --scale-ce 120617
+& .\.venv-hnet\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.scale_report
+& .\.venv-hnet\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.scale_chart
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.scale_audit
+```
+
+The input builder reuses the previous English caches plus the local English Wikipedia shard in Downloads and the existing PG11 snapshot under `models/word-boundary-sources`. Source and token hashes must agree with the locked manifest. The local directory `models/qwen3-b14-ce1024-20261215` contains token IDs, per-seed console logs, optimizer states and per-arm adapter files for updates 0, 128, 512 and 1,024. For a fresh reproduction, use a separate checkout with these source assets, the locked design and no seed result JSON or local progress for the new run. Completed results, planning metadata, per-step CE and gradient norms, evaluation losses, KV counts, checkpoint hashes and probe margins are versioned. Raw excerpts, optimizer states and weights stay local.
+
+The analysis and chart need only the committed result JSON files and NumPy. The full audit also checks local token IDs and checkpoint contents. It performs no Base forward pass. Both seeds use the same test windows. The analysis averages losses across seeds for each window before sampling document clusters.
+
 ## Interpreting recorded positions
 
 Each row records the inclusive first ID index, last native ID index used as the rotary anchor, earliest observed decision index and rule type. Indices start at zero. Unclosed tokens are represented by individual tail rows available on arrival. The last query is always protected, so a multi-token group ending at the current query cannot be physically merged until a later query. The fixed baseline uses the row budget learned at the prefix seam, so its plan is released only at that seam. It divides closed history evenly, with adjacent widths differing by at most one, and retains the identical tail.
