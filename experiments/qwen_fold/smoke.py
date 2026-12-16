@@ -246,10 +246,16 @@ def run(structural):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--structure-only",action="store_true",help="random initialization, no trained-model scores")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--structure-only",action="store_true",help="random initialization, no trained-model scores")
+    mode.add_argument("--screen",action="store_true",help="frozen B14 paired operator and entity controls")
     args=parser.parse_args()
     with lock():
         try:
-            run(args.structure_only)
+            if args.screen:
+                from .screen import run_screen
+                run_screen()
+            else:
+                run(args.structure_only)
         except FileNotFoundError as exc:
             parser.exit(2,str(exc)+"\n")

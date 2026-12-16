@@ -23,6 +23,19 @@ Run in the checkout. The first command requires the official trained weights for
 
 The trained path first checks split versus native forward logits and per-layer K/V, then scores each of six interventions against the no-fold teacher. It records KL and NLL in nats per native token, first-step KL and post-first metrics. The post-prefill KV-only diagnostic inherits the dense first logit. It is therefore excluded from the first-token contrastive test. That test contains 12 English pairs, three per task. A pair qualifies only if both dense teacher margins are positive. Targets compare the first differing token of two names or the first digit of two numbers. Semantic results are omitted entirely from structural output.
 
+## Inference-only fusion screen
+
+[Report and module shortlist](../../discussions/2026-12-15-Qwen3-fusion-and-compensation-screen.md) · [Saved screen](results/qwen3-b14-fusion-screen-20261215.json)
+
+The follow-up keeps the original trained trace for parity on the overlapping windows. It needs the same local assets and corpora. Use the existing entry point under the shared GPU lock. With a completed screen the first command verifies the saved output before model loading. An interrupted run can resume from the per-window and per-pair partial file. To reproduce fresh in a separate checkout, keep both original smoke traces and omit only the screen result and partial file.
+
+```powershell
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.smoke --screen
+& .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m unittest -v experiments.qwen_fold.test_fold experiments.qwen_fold.test_screen
+```
+
+The screen uses 24 fixed windows and 28 contrastive pairs. The report stores every rule and budget plan, G8 transfers, per-target scores, projection rows, KV inventories, synchronized timings, paired omissions and contrastive margins. Each value in `analysis.loo` uses the remaining 23 windows after excluding the keyed window. Metric order is KL then NLL. In `analysis.mina` each metric lists the two name targets followed by the other 14 as separate means. No raw corpus excerpts or weights are part of the trace. Tests reconstruct all control plans and contrastive IDs offline.
+
 ## Interpreting recorded positions
 
 Each row records the inclusive first ID index, last native ID index used as the rotary anchor, earliest observed decision index and rule type. Indices start at zero. Unclosed tokens are represented by individual tail rows available on arrival. The last query is always protected, so a multi-token group ending at the current query cannot be physically merged until a later query. The fixed baseline uses the row budget learned at the prefix seam, so its plan is released only at that seam. It divides closed history evenly, with adjacent widths differing by at most one, and retains the identical tail.

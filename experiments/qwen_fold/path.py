@@ -101,7 +101,7 @@ class Prefix:
     projected:list
 
 
-def prefill(net,base,plan,method):
+def prefill(net,base,plan,method,*,pool=None):
     h,lo=base
     n=h.size(1)
     assert plan[-1].anchor==n-1 and plan[-1].size==1
@@ -113,6 +113,9 @@ def prefill(net,base,plan,method):
     pos=torch.tensor([r.anchor for r in plan],device=h.device)
     if method=="dense":
         x=h
+    elif pool is not None:
+        x=pool(plan,h)
+        assert x.shape==(1,len(plan),h.shape[-1]) and torch.equal(x[:,-1],h[:,-1])
     else:
         mode="mean" if method.endswith("_mass") else method.split("_")[-1]
         x=weights(plan,mode,h.device)@h
