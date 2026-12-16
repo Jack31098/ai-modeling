@@ -1,8 +1,8 @@
 # Qwen3 English one-boundary smoke
 
-[Method and results](../../discussions/2026-12-15-Qwen3-English-one-boundary.md) · [Structural trace](results/qwen3-english-b14-20261215-structure-only.json)
+[Method and results](../../discussions/2026-12-15-Qwen3-English-one-boundary.md) · [Trained Base trace](results/qwen3-english-b14-20261215.json) · [Structural trace](results/qwen3-english-b14-20261215-structure-only.json)
 
-The recorded result is a **structural test using seeded random initialization**, with the exact Qwen3-0.6B-Base dimensions and native tokenizer. No trained model metrics were obtained. The trained entry point refuses to load a different checkpoint. Neither entry point downloads anything, trains parameters, or uses a previous model's learned head.
+The trained trace records **frozen Qwen3-0.6B-Base** on a Radeon 8060S. The user supplied the single weight file locally. Its size and SHA-256 matched the pinned revision. The earlier seeded random run remains a separate layout fixture. The trained entry point refuses to load a different checkpoint. Neither entry point downloads anything, trains parameters, or uses a previous model's learned head.
 
 ## Inputs and provenance
 
@@ -13,7 +13,7 @@ The recorded result is a **structural test using seeded random initialization**,
 
 ## Entry points
 
-Run in the checkout. The first command requires the official trained weights. The second explicitly requests a structural test. The tests read the recorded structural trace. A completed report is verified and reused. To reproduce from scratch use a separate checkout without the corresponding output JSON.
+Run in the checkout. The first command requires the official trained weights for fresh inference. The second explicitly requests a structural test. The tests compare the saved traces, check both caches, and recompute teacher qualification from the saved margins without running the model. A completed report is verified and reused. To reproduce from scratch use a separate checkout without the corresponding output JSON.
 
 ```powershell
 & .\.venv-hnet-rocm\Scripts\python.exe -B -X utf8 -u -m experiments.qwen_fold.smoke

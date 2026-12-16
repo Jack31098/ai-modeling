@@ -1,11 +1,12 @@
 """Token-level, layout and RoPE checks, without checkpoint or network access."""
 import json
+import math
 import unittest
 from collections import Counter
-from .assets import torch,tokenizer,config
+from .assets import torch,tokenizer,config,SHA,TOK
 from .path import weights
 from .rules import rules,fixed,describe,native_pieces
-from .smoke import ids,probes,corpus,OUT,BASE,P
+from .smoke import ids,probes,corpus,OUT,BASE,P,S,verify,ARMS
 
 
 class Checks(unittest.TestCase):
@@ -86,6 +87,53 @@ class Checks(unittest.TestCase):
                 self.assertNotEqual(y,foil)
                 count=sum(r.size>1 for r in rules(native_pieces(self.t,seq)))
                 self.assertGreaterEqual(count,2,task)
+
+    def test_trained_trace(self):
+        """Audit the saved inference results offline, without starting another job."""
+        path=OUT/(BASE+".json")
+        if not path.exists():
+            self.skipTest("No trained report in this checkout")
+        r=json.loads(path.read_text("utf8"))
+        verify(r,False)
+        self.assertEqual((r["trained_sha"],r["tokenizer_git_ids"]),(SHA,TOK))
+        self.assertEqual((r["lower"],r["upper"]),([0,13],[14,27]))
+        self.assertEqual(r["parity"]["checked_layers"],28)
+        for part in ("prefix","continuation"):
+            for what in ("logits","kv"):
+                self.assertLess(r["parity"][part+"_"+what+"_max_abs"],1e-4)
+        self.assertEqual(r["branch"].keys(),self.r["branch"].keys())
+        for key,value in r["branch"].items():
+            if key!="checks":
+                self.assertEqual(value,self.r["branch"][key])
+        self.assertEqual(len(r["branch"]["checks"]),4)
+        for check in r["branch"]["checks"].values():
+            self.assertLess(check["before_reveal_max_abs"],1e-5)
+            self.assertGreater(check["after_reveal_max_abs"],1e-5)
+        for w,s in zip(r["windows"],self.r["windows"],strict=True):
+            for key in ("source","index","sha","rule_rows","fixed_rows","tail","targets","suffix_indices"):
+                self.assertEqual(w[key],s[key])
+            self.assertEqual(set(w["arms"]),set(ARMS))
+            for name,a in w["arms"].items():
+                n=P if name=="dense" else w["prefix_rows"]
+                self.assertEqual(a["upper_projected"],[P if name=="kv_aligned" else n]*14)
+                self.assertEqual(a["kv_after"],[14*8192*i for i in (P+S-1,n+S-1,P+n+2*(S-1))])
+                q=a["quality"]
+                self.assertTrue(all(math.isfinite(v) for v in q.values()))
+                self.assertAlmostEqual(S*q["kl"],q["first_kl"]+(S-1)*q["after_first_kl"],places=9)
+            self.assertEqual(w["arms"]["kv_aligned"]["quality"]["first_kl"],0)
+        p=r["semantic_pairs"]
+        self.assertEqual(p["total"],len(p["pairs"]))
+        self.assertEqual(set(p["both"]),set(ARMS)-{"kv_aligned"})
+        for row,(task,batch) in zip(p["pairs"],probes(self.t),strict=True):
+            self.assertEqual(row["task"],task)
+            self.assertEqual(row["candidates"],[[y,alt] for _,y,alt in batch])
+            self.assertEqual(row["qualified"],min(row["margins"]["dense"])>0)
+            for arm in p["both"]:
+                self.assertEqual(len(row["margins"][arm]),2 if arm=="dense" or row["qualified"] else 0)
+        qualified=[row for row in p["pairs"] if row["qualified"]]
+        self.assertEqual(p["qualified"],len(qualified))
+        for arm,count in p["both"].items():
+            self.assertEqual(count,sum(min(row["margins"][arm])>0 for row in qualified))
 
 
 if __name__=="__main__":
